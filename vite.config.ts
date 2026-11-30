@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // "/" za sopstveni domen (restoranagape.rs), "/Agape-restoran/" za GitHub Pages demo.
+    base: process.env.VITE_BASE || '/',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,6 +26,12 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // GitHub Pages i drugi staticki hosting vracaju 404.html za nepoznate
+          // putanje; ista aplikacija tu preuzme rutiranje (/proslave, /ketering...).
+          const indexHtml = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, path.resolve(distDir, '404.html'));
           }
         },
       },

@@ -122,13 +122,16 @@ export function InquirySection({
       brojGostiju,
       poruka: poruka.trim(),
       poslatoU: new Date().toLocaleString('sr-RS'),
+      dostavljeno: false,
     };
 
-    // Optional external webhook / Formspree forwarding if configured via environment variable
+    // Upit se prosledjuje na endpoint (Formspree ili sopstveni webhook) iz VITE_FORM_ENDPOINT.
+    // Ako endpoint nije podesen ili slanje padne, payload.dostavljeno ostaje false i
+    // stranica "Hvala" trazi od gosta da upit posalje Viberom ili da pozove.
     const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
     if (endpoint) {
       try {
-        await fetch(endpoint, {
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -136,8 +139,9 @@ export function InquirySection({
           },
           body: JSON.stringify(payload),
         });
+        payload.dostavljeno = response.ok;
       } catch {
-        // Proceed gracefully to confirmation page where direct Viber/phone fallback is shown
+        payload.dostavljeno = false;
       }
     }
 

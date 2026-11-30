@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { AgapeLogo } from './AgapeLogo';
-import { CONTACT, type RoutePath } from '../data/agapeData';
+import { CONTACT, type RoutePath,
+  toHref,
+} from '../data/agapeData';
 
 interface HeaderProps {
   currentPath: RoutePath;
@@ -56,7 +58,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 md:h-[74px] flex items-center justify-between gap-8">
         {/* Zone 1: Official Restoran Agape Logo */}
         <a
-          href="/"
+          href={toHref("/")}
           onClick={(e) => {
             e.preventDefault();
             setMenuOpen(false);
@@ -75,7 +77,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             return (
               <a
                 key={item.label}
-                href={item.isContact ? '#upit' : item.path}
+                href={item.isContact ? '#upit' : toHref(item.path)}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick(item);
@@ -132,7 +134,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               return (
                 <a
                   key={item.label}
-                  href={item.isContact ? '#upit' : item.path}
+                  href={item.isContact ? '#upit' : toHref(item.path)}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(item);

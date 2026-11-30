@@ -35,18 +35,20 @@ export interface InquirySubmission {
   brojGostiju: string;
   poruka: string;
   poslatoU: string;
+  /** true samo ako je upit stvarno prosledjen na endpoint; inace gost dobija uputstvo da posalje Viberom ili pozove. */
+  dostavljeno: boolean;
 }
 
 export const IMAGES = {
-  hero: '/assets/aistudio/818062351_18456774568184321_8629934179838446148_n_db75bd12.jpg',
-  ketering: '/assets/aistudio/774156994_18449488015184321_9009702741100897040_n_cca268f2.jpg',
-  proslave: '/assets/aistudio/512707278_30047979494849271_8725626130502000091_n_5030343d.jpg',
-  salaStolovi: '/assets/aistudio/511306816_30047979628182591_6459582521019624486_n_6a8c1ee6.jpg',
-  salaZid: '/assets/aistudio/513112028_30047979478182606_2075460523476145170_n_dd985e3c.jpg',
-  basta: '/assets/aistudio/749514275_18444702580184321_2981488857797131006_n_9c000351.jpg',
-  slatkiSto: '/assets/aistudio/770354370_18449027470184321_368104901830599935_n_77e49d72.jpg',
-  posnaTrpeza: '/assets/aistudio/755332516_18445735132184321_8017173916933303460_n_b9f2d99f.jpg',
-  ekipaBw: '/assets/aistudio/818583866_18457491994184321_7148265844482349177_n_c1224e66.jpg',
+  hero: asset('/assets/aistudio/818062351_18456774568184321_8629934179838446148_n_db75bd12.jpg'),
+  ketering: asset('/assets/aistudio/774156994_18449488015184321_9009702741100897040_n_cca268f2.jpg'),
+  proslave: asset('/assets/aistudio/512707278_30047979494849271_8725626130502000091_n_5030343d.jpg'),
+  salaStolovi: asset('/assets/aistudio/511306816_30047979628182591_6459582521019624486_n_6a8c1ee6.jpg'),
+  salaZid: asset('/assets/aistudio/513112028_30047979478182606_2075460523476145170_n_dd985e3c.jpg'),
+  basta: asset('/assets/aistudio/749514275_18444702580184321_2981488857797131006_n_9c000351.jpg'),
+  slatkiSto: asset('/assets/aistudio/770354370_18449027470184321_368104901830599935_n_77e49d72.jpg'),
+  posnaTrpeza: asset('/assets/aistudio/755332516_18445735132184321_8017173916933303460_n_b9f2d99f.jpg'),
+  ekipaBw: asset('/assets/aistudio/818583866_18457491994184321_7148265844482349177_n_c1224e66.jpg'),
 } as const;
 
 export const CONTACT = {
@@ -186,7 +188,7 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g-sala-01',
-    src: '/assets/aistudio/512707278_30047979494849271_8725626130502000091_n_5030343d.jpg',
+    src: asset('/assets/aistudio/512707278_30047979494849271_8725626130502000091_n_5030343d.jpg'),
     alt: 'Svečana sala Restorana Agape u Mladenovcu sa belim stolnjacima, šampanj mašnama na stolicama i znakom Agape na zidu',
     caption: 'Svečana sala Restorana Agape sa belim stolnjacima i šampanj mašnama',
     category: 'Svadbe',
@@ -195,7 +197,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-01',
-    src: '/assets/aistudio/774156994_18449488015184321_9009702741100897040_n_cca268f2.jpg',
+    src: asset('/assets/aistudio/774156994_18449488015184321_9009702741100897040_n_cca268f2.jpg'),
     alt: 'Kompletna ketering postavka kraj prozora sa tanjirima, Agape salvetama, drvenim stalcima, kanapeima, mini burgerima i toplim posudama',
     caption: 'Kompletna ketering postavka sa tanjirima, priborom, kanapeima i toplim posudama',
     category: 'Krštenja',
@@ -204,7 +206,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-24',
-    src: '/assets/aistudio/791889154_18457488508184321_7130604765142638398_n_c8e4be6e.jpg',
+    src: asset('/assets/aistudio/791889154_18457488508184321_7130604765142638398_n_c8e4be6e.jpg'),
     alt: 'Spratna Agape ketering postavka na ugraviranim drvenim stalcima sa kroasanima, kanapeima sa lososom, suhomesnatim, selekcijom sireva i toplom posudom',
     caption: 'Spratna Agape ketering postavka — kroasani, losos kanapei, pršuta i selekcija sireva',
     category: 'Krštenja',
@@ -213,7 +215,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-02',
-    src: '/assets/aistudio/770354370_18449027470184321_368104901830599935_n_77e49d72.jpg',
+    src: asset('/assets/aistudio/770354370_18449027470184321_368104901830599935_n_77e49d72.jpg'),
     alt: 'Desert čašice sa Agape pečatom — tiramisu i čizkejk sa malinom poređane na slatkom stolu uz sveće',
     caption: 'Desert čašice sa Agape pečatom — tiramisu i čizkejk sa malinom',
     category: 'Slatki sto',
@@ -222,7 +224,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-sala-02',
-    src: '/assets/aistudio/511306816_30047979628182591_6459582521019624486_n_6a8c1ee6.jpg',
+    src: asset('/assets/aistudio/511306816_30047979628182591_6459582521019624486_n_6a8c1ee6.jpg'),
     alt: 'Svetla sala Restorana Agape spremna za porodično slavlje sa belim navlakama, šampanj mašnama i osvetljenom vinskom policom',
     caption: 'Svetla sala za porodična slavlja — postavljeni stolovi i vinska polica',
     category: 'Krštenja',
@@ -231,7 +233,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-03',
-    src: '/assets/aistudio/818062351_18456774568184321_8629934179838446148_n_db75bd12.jpg',
+    src: asset('/assets/aistudio/818062351_18456774568184321_8629934179838446148_n_db75bd12.jpg'),
     alt: 'Prostrana sala sa izlazom na terasu i kompletno postavljen švedski sto na tri stola sa toplom trpezom i Agape ketering postavkom',
     caption: 'Sala i terasa spremne za proslavu — topla trpeza, slani zalogaji i posluženje',
     category: 'Svadbe',
@@ -240,7 +242,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-sala-05',
-    src: '/assets/aistudio/512794215_30047979594849261_5341783277798660178_n_e37c07a5.jpg',
+    src: asset('/assets/aistudio/512794215_30047979594849261_5341783277798660178_n_e37c07a5.jpg'),
     alt: 'Domaće vanilice i sitni kolači sa šećerom u prahu na spratnom staklenom stalku uz svećnjake i voćnu postavku u sali Agape',
     caption: 'Domaće vanilice i sitni kolači na spratnom stalku u sali restorana',
     category: 'Slatki sto',
@@ -249,7 +251,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-04',
-    src: '/assets/aistudio/749514275_18444702580184321_2981488857797131006_n_9c000351.jpg',
+    src: asset('/assets/aistudio/749514275_18444702580184321_2981488857797131006_n_9c000351.jpg'),
     alt: 'Letnja postavka švedskog stola na otvorenom u zlatnom satu sa kapreze ražnjićima, maslinama, sirevima, brusketama i suhomesnatim',
     caption: 'Letnja postavka na otvorenom — kapreze ražnjići, bruskete, sirevi i pršuta',
     category: 'Svadbe',
@@ -258,7 +260,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-sala-03',
-    src: '/assets/aistudio/513112028_30047979478182606_2075460523476145170_n_dd985e3c.jpg',
+    src: asset('/assets/aistudio/513112028_30047979478182606_2075460523476145170_n_dd985e3c.jpg'),
     alt: 'Zid sale sa logotipom Agape i porukom Ko veruje da nam je samo ljubav potrebna njegova trpeza je agape iznad postavljenog stola',
     caption: 'Prepoznatljiv zid sa Agape porukom iznad svečano postavljenog stola',
     category: 'Slave',
@@ -267,7 +269,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-05',
-    src: '/assets/aistudio/825320805_18458271898184321_7584090003194549727_n_f204a5b6.jpg',
+    src: asset('/assets/aistudio/825320805_18458271898184321_7584090003194549727_n_f204a5b6.jpg'),
     alt: 'Bogata rođendanska postavka sa mini burgerima, kroasanima na ugraviranoj Agape ketering dasci, salatama i buketom hortenzija',
     caption: 'Mini burgeri, kroasani sa šunkom, salate i cvetni aranžman za rođendan',
     category: 'Rođendani',
@@ -276,7 +278,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-sala-04',
-    src: '/assets/aistudio/513042192_30047979614849259_5537301611849550736_n_3aa671ca.jpg',
+    src: asset('/assets/aistudio/513042192_30047979614849259_5537301611849550736_n_3aa671ca.jpg'),
     alt: 'Svečano postavljen sto u sali Restorana Agape sa belim damast stolnjakom, salvetama, zlatnim vazama sa cvećem i vinskom policom',
     caption: 'Detalj postavke stola u sali — beli damast, sveže cveće i pribor',
     category: 'Poslovno',
@@ -285,7 +287,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-sala-06',
-    src: '/assets/aistudio/513145847_30047979604849260_7302649789702734176_n_9b3296a3.jpg',
+    src: asset('/assets/aistudio/513145847_30047979604849260_7302649789702734176_n_9b3296a3.jpg'),
     alt: 'Spratna postavka svežeg voća sa ananasom, grožđem i voćnim ražnjićima uz srebrne svećnjake u sali Restorana Agape',
     caption: 'Svečani voćni i slatki kutak sa svećnjacima u sali Restorana Agape',
     category: 'Slatki sto',
@@ -294,7 +296,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-06',
-    src: '/assets/aistudio/755332516_18445735132184321_8017173916933303460_n_b9f2d99f.jpg',
+    src: asset('/assets/aistudio/755332516_18445735132184321_8017173916933303460_n_b9f2d99f.jpg'),
     alt: 'Kanapei sa dimljenim lososom i pečenim bademom na crnim pločama i kapreze bruskete kraj prozora',
     caption: 'Kanapei sa dimljenim lososom i pečenim bademom — posna i slavska trpeza',
     category: 'Slave',
@@ -303,7 +305,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-07',
-    src: '/assets/aistudio/793244649_18457191958184321_5216045808241216743_n_3c205fe3.jpg',
+    src: asset('/assets/aistudio/793244649_18457191958184321_5216045808241216743_n_3c205fe3.jpg'),
     alt: 'Proslava krštenja i prvog rođendana u sali sa plavo-bež balonskim lukom, tablom dobrodošlice i ketering stolom u prednjem planu',
     caption: 'Krštenje i prvi rođendan — dekoracija prostora i kompletna trpeza',
     category: 'Krštenja',
@@ -312,7 +314,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-08',
-    src: '/assets/aistudio/784540976_18451838821184321_1803186065189556375_n_dcbbcdf1.jpg',
+    src: asset('/assets/aistudio/784540976_18451838821184321_1803186065189556375_n_dcbbcdf1.jpg'),
     alt: 'Poslovni ketering sto sa mesinganom vazom belog cveća, selekcijom sireva, kapreze i kanapeima sa lososom i Agape karticama',
     caption: 'Poslovni ketering — selekcija sireva, kapreze i kanapei sa lososom',
     category: 'Poslovno',
@@ -321,7 +323,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-09',
-    src: '/assets/aistudio/773183521_18449487244184321_7216364835585991445_n_acf5338b.jpg',
+    src: asset('/assets/aistudio/773183521_18449487244184321_7216364835585991445_n_acf5338b.jpg'),
     alt: 'Pojedinačno upakovani slatki paketići sa roze i plavim mašnama i Agape znakom na belom stolnjaku uz balone i pogled na baštu',
     caption: 'Upakovani slatki paketići za goste sa mašnama i Agape znakom',
     category: 'Slatki sto',
@@ -330,7 +332,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-10',
-    src: '/assets/aistudio/762864320_18447726190184321_7382115857791037319_n_9a625044.jpg',
+    src: asset('/assets/aistudio/762864320_18447726190184321_7382115857791037319_n_9a625044.jpg'),
     alt: 'Topla trpeza u profesionalnim grejačima sa roštiljem i krompirom uz uvijene tortilje, pitice i sveže salate',
     caption: 'Topla trpeza u grejačima — roštilj, prilozi, tortilje i domaće salate',
     category: 'Slave',
@@ -339,7 +341,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-11',
-    src: '/assets/aistudio/818854885_18457019806184321_3344240070409241135_n_ffa46d6f.jpg',
+    src: asset('/assets/aistudio/818854885_18457019806184321_3344240070409241135_n_ffa46d6f.jpg'),
     alt: 'Svečana postavka stola sa mesinganom vazom hortenzija, svećom, okruglom Agape daskom sa sirevima i maslinama i kanapeima na sprat',
     caption: 'Svečana postavka sa cvetnom dekoracijom, selekcijom sireva i kanapeima',
     category: 'Svadbe',
@@ -348,7 +350,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-12',
-    src: '/assets/aistudio/767244112_18449038354184321_7490526413293935647_n_e9382c3b.jpg',
+    src: asset('/assets/aistudio/767244112_18449038354184321_7490526413293935647_n_e9382c3b.jpg'),
     alt: 'Okrugla Agape ketering daska sa selekcijom sireva, kajmakom i smokvama ispred tri nivoa selekcije suhomesnatog i cvetnog aranžmana',
     caption: 'Selekcija sireva sa kajmakom i smokvama uz tri nivoa suhomesnatog',
     category: 'Slave',
@@ -357,7 +359,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-13',
-    src: '/assets/aistudio/774512113_18449773129184321_6937759160967486046_n_b38b014c.jpg',
+    src: asset('/assets/aistudio/774512113_18449773129184321_6937759160967486046_n_b38b014c.jpg'),
     alt: 'Drvene gajbice Agape ketering sa pohovanom punjenom piletinom i tortiljama ispred stalaka sa suhomesnatim, sirevima i kanapeima',
     caption: 'Pohovana punjena piletina, tortilje i tri nivoa slanih zalogaja',
     category: 'Rođendani',
@@ -366,7 +368,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-14',
-    src: '/assets/aistudio/784517529_18451840234184321_7892797112271469439_n_7215ce45.jpg',
+    src: asset('/assets/aistudio/784517529_18451840234184321_7892797112271469439_n_7215ce45.jpg'),
     alt: 'Profesionalni grejač sa jelom piletina u sosu od pečuraka i označenom karticom na švedskom stolu',
     caption: 'Piletina u sosu od pečuraka — topla kuvana jela u profesionalnim grejačima',
     category: 'Poslovno',
@@ -375,7 +377,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-15',
-    src: '/assets/aistudio/653528766_18560957794021052_4174646824728181098_n_e69d9f60.jpg',
+    src: asset('/assets/aistudio/653528766_18560957794021052_4174646824728181098_n_e69d9f60.jpg'),
     alt: 'Porodična proslava u bašti u sumrak sa svečanom tortom na stolu i prskalicama ispred ljuljaške u obliku srca',
     caption: 'Svečana torta i vatromet u bašti za nezaboravan trenutak proslave',
     category: 'Slatki sto',
@@ -384,7 +386,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-16',
-    src: '/assets/aistudio/774514148_18449871862184321_8132046381339792453_n_95bac9b0.jpg',
+    src: asset('/assets/aistudio/774514148_18449871862184321_8132046381339792453_n_95bac9b0.jpg'),
     alt: 'Drveni stalci sa karticama za selekciju suhomesnatog, kanapee sa lososom i bademom, frulice sa slaninom i kroasane sa mortadelom',
     caption: 'Označeni stalci — kroasani sa mortadelom, frulice sa slaninom i kanapei',
     category: 'Krštenja',
@@ -393,7 +395,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-17',
-    src: '/assets/aistudio/795068483_18454252111184321_5035600547468327040_n_90d1699d.jpg',
+    src: asset('/assets/aistudio/795068483_18454252111184321_5035600547468327040_n_90d1699d.jpg'),
     alt: 'Kućna ketering postavka sa složenim priborom, belim tanjirima, salvetama, kupus salatom, paradajzom, tortiljama i mini burgerima',
     caption: 'Ketering na vašoj adresi — kompletan pribor, tanjiri, salate i zalogaji',
     category: 'Slave',
@@ -402,7 +404,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-18',
-    src: '/assets/aistudio/806298829_18457022164184321_7682930977080419126_n_cd33931e.jpg',
+    src: asset('/assets/aistudio/806298829_18457022164184321_7682930977080419126_n_cd33931e.jpg'),
     alt: 'Detalj selekcije sireva sa čedarom u kokosu, bri sirom, mocarelom, marakujom, maslinama i svežim voćem',
     caption: 'Selekcija sireva sa marakujom, maslinama, bobicama i sezonskim voćem',
     category: 'Poslovno',
@@ -411,7 +413,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-19',
-    src: '/assets/aistudio/814714052_18457488106184321_3518842864344778498_n_f8da1fe4.jpg',
+    src: asset('/assets/aistudio/814714052_18457488106184321_3518842864344778498_n_f8da1fe4.jpg'),
     alt: 'Ketering sto uz upaljenu sveću sa hrskavim rolnicama, čili sosom, krem salatom u drvenoj činiji i pohovanim pilećim rolatima',
     caption: 'Hrskave rolnice, krem salata i pohovani pileći zalogaji uz sveće',
     category: 'Rođendani',
@@ -420,7 +422,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-20',
-    src: '/assets/aistudio/795945829_18454249504184321_3350140141189313548_n_01199bfb.jpg',
+    src: asset('/assets/aistudio/795945829_18454249504184321_3350140141189313548_n_01199bfb.jpg'),
     alt: 'Slani rolati sa borovnicama, hrskave rolnice sa čili sosom, frulice i kukuruz salata uz Agape ketering flajere',
     caption: 'Slani rolati, hrskave rolnice sa čili sosom, frulice i kukuruz salata',
     category: 'Slave',
@@ -429,7 +431,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-21',
-    src: '/assets/aistudio/749585695_18444713026184321_7819503455768955995_n_a96e750b.jpg',
+    src: asset('/assets/aistudio/749585695_18444713026184321_7819503455768955995_n_a96e750b.jpg'),
     alt: 'Dnevna postavka na terasi sa slanim rolatima ukrašenim ribizlama, hrskavim rolnicama, svežom grčkom salatom i pecivom',
     caption: 'Dnevna postavka na terasi — slani rolati, sveže salate i domaće pecivo',
     category: 'Svadbe',
@@ -438,7 +440,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-22',
-    src: '/assets/aistudio/818583866_18457491994184321_7148265844482349177_n_c1224e66.jpg',
+    src: asset('/assets/aistudio/818583866_18457491994184321_7148265844482349177_n_c1224e66.jpg'),
     alt: 'Crno-bela fotografija ekipe Restorana Agape dok pažljivo završava postavku drvenih stalaka sa hranom pred dolazak gostiju',
     caption: 'Ekipa Restorana Agape tokom završne postavke pre dolaska gostiju',
     category: 'Poslovno',
@@ -447,7 +449,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-23',
-    src: '/assets/aistudio/654201975_18561514480021052_2637157317365250689_n_1c11d641.jpg',
+    src: asset('/assets/aistudio/654201975_18561514480021052_2637157317365250689_n_1c11d641.jpg'),
     alt: 'Zadovoljna domaćica sa drvenim poslužavnikom punim frulica i peciva uz tortilje i salate pripremljene za kućnu proslavu',
     caption: 'Dostava i posluženje za kućne proslave — spremno pravo na sto',
     category: 'Rođendani',
@@ -456,7 +458,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-25',
-    src: '/assets/aistudio/640393420_18567850513019219_4196603771971444189_n_402c4c25.jpg',
+    src: asset('/assets/aistudio/640393420_18567850513019219_4196603771971444189_n_402c4c25.jpg'),
     alt: 'Posni slavski oval sa prženim giricama, ribljim štapićima, rižotom sa povrćem, posnim korpicama sa salatom i posnim rolatom',
     caption: 'Posna slavska trpeza — pržene girice, riblji štapići, rižoto, posne korpice i rolat',
     category: 'Slave',
@@ -465,7 +467,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-26',
-    src: '/assets/aistudio/641198925_18563920711016819_5601060031615670841_n_adc4b13f.jpg',
+    src: asset('/assets/aistudio/641198925_18563920711016819_5601060031615670841_n_adc4b13f.jpg'),
     alt: 'Bogato slavsko predjelo — korpice sa ruskom salatom, slane kuglice sa sirom i lanom, šareni slani rolati i štapići sa makom i susamom',
     caption: 'Slavsko posluženje — korpice sa ruskom salatom, slane kuglice, rolati i štapići',
     category: 'Slave',
@@ -474,7 +476,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-27',
-    src: '/assets/aistudio/624550522_18386022646151427_2316906984202858351_n_9283867c.jpg',
+    src: asset('/assets/aistudio/624550522_18386022646151427_2316906984202858351_n_9283867c.jpg'),
     alt: 'Ketering sto na otvorenom sa mini burgerima sa susamom, hrskavim pilećim štapićima, brusketama sa paradajzom i slanim kanapeima',
     caption: 'Ketering na otvorenom — mini burgeri sa susamom, hrskava piletina, bruskete i kanapei',
     category: 'Rođendani',
@@ -483,7 +485,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-28',
-    src: '/assets/aistudio/637703355_18565851040026963_2161989629482630441_n_ec939f31.jpg',
+    src: asset('/assets/aistudio/637703355_18565851040026963_2161989629482630441_n_ec939f31.jpg'),
     alt: 'Praznično ukrašena novogodišnja jelka u sali Restorana Agape sa postavljenim svečanim stolovima u pozadini',
     caption: 'Zimski i novogodišnji ambijent sale Restorana Agape za praznične proslave',
     category: 'Poslovno',
@@ -492,7 +494,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-29',
-    src: '/assets/aistudio/621235701_18348895981224545_1800425247211187931_n_adb3e295.jpg',
+    src: asset('/assets/aistudio/621235701_18348895981224545_1800425247211187931_n_adb3e295.jpg'),
     alt: 'Svečano hladno predjelo sa punjenim pilećim rolatima, suhomesnatim, kuvanim jajima, pečenom paprikom i korpicama sa salatama',
     caption: 'Svečano predjelo — punjeni pileći rolati, suhomesnato, pečena paprika i korpice',
     category: 'Svadbe',
@@ -501,7 +503,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-30',
-    src: '/assets/aistudio/619912523_18305683816283816_1278988138724868369_n_1d675daf.jpg',
+    src: asset('/assets/aistudio/619912523_18305683816283816_1278988138724868369_n_1d675daf.jpg'),
     alt: 'Klasično domaće predjelo sa suhomesnatim, ruskom salatom, mariniranim sirom, kačkavaljem, slanim rolatima i štapićima sa makom',
     caption: 'Domaće hladno predjelo — selekcija suhomesnatog, ruska salata, sirevi i slani rolati',
     category: 'Slave',
@@ -510,7 +512,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-31',
-    src: '/assets/aistudio/627671193_18438316057105343_2384792654081095310_n_f0b6963e.jpg',
+    src: asset('/assets/aistudio/627671193_18438316057105343_2384792654081095310_n_f0b6963e.jpg'),
     alt: 'Oval tradicionalnog predjela — pečenica, goveđa pršuta, kulen, domaće pihtije, kajmak sa maslinama, kačkavalj i beli sir',
     caption: 'Tradicionalno predjelo — pečenica, pršuta, kulen, kajmak, pihtije i domaći sirevi',
     category: 'Slave',
@@ -519,7 +521,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-32',
-    src: '/assets/aistudio/628452961_18388381567151896_5634692890945033308_n_4b9ea2e1.jpg',
+    src: asset('/assets/aistudio/628452961_18388381567151896_5634692890945033308_n_4b9ea2e1.jpg'),
     alt: 'Tanjiri sa domaćim slanim rolatima od spanaća i paprike, mladim belim sirom, zelenim maslinama i čeri paradajzom',
     caption: 'Domaći slani rolati, beli sir, masline i svež čeri paradajz za porodična slavlja',
     category: 'Slave',
@@ -528,7 +530,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-33',
-    src: '/assets/aistudio/638870286_18563849683050814_6692838082724458572_n_87b9d55d.jpg',
+    src: asset('/assets/aistudio/638870286_18563849683050814_6692838082724458572_n_87b9d55d.jpg'),
     alt: 'Kolaž četiri glavna jela kuhinje Agape — medaljoni u sosu od višanja, meso u sosu od pečuraka, stek sa slaninom i rolovana piletina',
     caption: 'Specijaliteti kuhinje Agape — medaljoni u sosu od višanja, pečuraka i rolovana piletina',
     category: 'Kuhinja i jela',
@@ -537,7 +539,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-34',
-    src: '/assets/aistudio/625008661_18333553453241657_3140236652990688152_n_a9dcee17.jpg',
+    src: asset('/assets/aistudio/625008661_18333553453241657_3140236652990688152_n_a9dcee17.jpg'),
     alt: 'Bogati ovali mešanog mesa sa roštilja — rolovana piletina u slanini, domaće kobasice, ćevapi, vrat i pekarski krompir',
     caption: 'Mešano meso sa roštilja — rolovana piletina, kobasice, ćevapi i pekarski krompir',
     category: 'Kuhinja i jela',
@@ -546,7 +548,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-35',
-    src: '/assets/aistudio/628183332_18443679790107320_5302860384564517911_n_86328135.jpg',
+    src: asset('/assets/aistudio/628183332_18443679790107320_5302860384564517911_n_86328135.jpg'),
     alt: 'Drvena daska sa roštilja — rolovane kobasice, ćevapi, pileći i svinjski file sa crvenim lukom i svežim paradajzom',
     caption: 'Daska sa roštilja za društvo — rolovane kobasice, ćevapi, pileći i svinjski file',
     category: 'Kuhinja i jela',
@@ -555,7 +557,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-36',
-    src: '/assets/aistudio/635011595_18568393912048959_7229915426951143442_n_143554f1.jpg',
+    src: asset('/assets/aistudio/635011595_18568393912048959_7229915426951143442_n_143554f1.jpg'),
     alt: 'Drvena daska sa pohovanim punjenim paprikama sa pavlakom, pohovanim kačkavaljem, pomfritom, belim sirom i sosevima',
     caption: 'Pohovane punjene paprike sa pavlakom, pohovani kačkavalj, pomfrit i domaći sosevi',
     category: 'Kuhinja i jela',
@@ -564,7 +566,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-37',
-    src: '/assets/aistudio/626550836_18357181234206084_7579418733319076388_n_c758c47a.jpg',
+    src: asset('/assets/aistudio/626550836_18357181234206084_7579418733319076388_n_c758c47a.jpg'),
     alt: 'Hrskavi pohovani pileći štapići sa pekarskim krompirom, kriškama limuna, tartar sosom i kupus salatom u zemljanoj činiji',
     caption: 'Hrskavi pileći štapići sa pekarskim krompirom, tartar sosom i kupus salatom',
     category: 'Kuhinja i jela',
@@ -573,7 +575,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-38',
-    src: '/assets/aistudio/625983873_18387797314150647_8119110664207103345_n_3c913f82.jpg',
+    src: asset('/assets/aistudio/625983873_18387797314150647_8119110664207103345_n_3c913f82.jpg'),
     alt: 'Restoranski sto sa Karađorđevom šniclom, pohovanom šniclom, ćevapima sa pekarskim krompirom i svežom šopskom salatom',
     caption: 'Domaći ručak u restoranu — Karađorđeva šnicla, ćevapi, pohovana piletina i šopska salata',
     category: 'Kuhinja i jela',
@@ -582,7 +584,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-39',
-    src: '/assets/aistudio/624587571_18310621876264413_3850377274641032054_n_828cdf56.jpg',
+    src: asset('/assets/aistudio/624587571_18310621876264413_3850377274641032054_n_828cdf56.jpg'),
     alt: 'Pileći file na žaru poslužen sa začinjenim pekarskim krompirom, čeri paradajzom i tartar sosom',
     caption: 'Pileći file na žaru sa začinjenim krompirom, čeri paradajzom i tartar sosom',
     category: 'Kuhinja i jela',
@@ -591,7 +593,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-40',
-    src: '/assets/aistudio/621533443_18341858359239719_8307082838877833782_n_fcb97f95.jpg',
+    src: asset('/assets/aistudio/621533443_18341858359239719_8307082838877833782_n_fcb97f95.jpg'),
     alt: 'Sveža vitaminska salata od kupusa i šargarepe sa limunom, paradajzom, krastavcem i paprikom',
     caption: 'Sveža sezonska salata sa kupusom, šargarepom, paradajzom, krastavcem i paprikom',
     category: 'Kuhinja i jela',
@@ -600,7 +602,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g-41',
-    src: '/assets/aistudio/628826645_18568766320002958_8991774433353077497_n_95722fd6.jpg',
+    src: asset('/assets/aistudio/628826645_18568766320002958_8991774433353077497_n_95722fd6.jpg'),
     alt: 'Topli zapečeni sendviči sa topljenim kačkavaljem, pavlakom, svežim paradajzom i šargarepom',
     caption: 'Topli zapečeni sendviči sa topljenim kačkavaljem, pavlakom i svežim povrćem',
     category: 'Kuhinja i jela',
@@ -790,3 +792,19 @@ export const PAGE_META: Record<
     schemaType: 'None',
   },
 };
+
+/**
+ * Pretvara internu rutu ("/proslave") u href koji radi i kada sajt stoji
+ * u podfolderu (GitHub Pages demo: /Agape-restoran/), i kada stoji na
+ * sopstvenom domenu (/).
+ */
+export function asset(path: string): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  return `${base}${path}`;
+}
+
+export function toHref(path: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  if (path.startsWith('#')) return path;
+  return `${base.replace(/\/$/, '')}${path}`;
+}

@@ -6,6 +6,7 @@ import {
   type GalleryCategory,
   type GalleryItem,
   type RoutePath,
+  toHref,
 } from '../data/agapeData';
 import { ResilientImage } from './ResilientImage';
 
@@ -165,7 +166,7 @@ export function GallerySection({
 
           {filterService && onNavigate && (
             <a
-              href="/#galerija"
+              href={toHref("/#galerija")}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/', 'galerija');

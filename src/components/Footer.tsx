@@ -1,6 +1,8 @@
 import { MapPin, Phone, Clock, ExternalLink } from 'lucide-react';
 import { AgapeLogo } from './AgapeLogo';
-import { CONTACT, type RoutePath } from '../data/agapeData';
+import { CONTACT, type RoutePath,
+  toHref,
+} from '../data/agapeData';
 
 interface FooterProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -14,7 +16,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Brand & Identity */}
           <div className="md:col-span-4 space-y-4">
             <a
-              href="/"
+              href={toHref("/")}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -68,7 +70,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2.5 text-[15px] text-[#6B5B4E]">
               <li>
                 <a
-                  href="/"
+                  href={toHref("/")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/');
@@ -80,7 +82,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/ketering-mladenovac"
+                  href={toHref("/ketering-mladenovac")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/ketering-mladenovac');
@@ -92,7 +94,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/proslave"
+                  href={toHref("/proslave")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/proslave');
@@ -104,7 +106,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/slatki-sto"
+                  href={toHref("/slatki-sto")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/slatki-sto');
@@ -116,7 +118,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/#galerija"
+                  href={toHref("/#galerija")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/', 'galerija');

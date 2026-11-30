@@ -1,3 +1,5 @@
+import { asset } from '../data/agapeData';
+
 interface AgapeLogoProps {
   className?: string;
   alt?: string;
@@ -9,7 +11,7 @@ export function AgapeLogo({
 }: AgapeLogoProps) {
   return (
     <img
-      src="/assets/agape-logo.png"
+      src={asset("/assets/agape-logo.png")}
       alt={alt}
       width={1004}
       height={680}

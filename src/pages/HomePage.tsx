@@ -14,6 +14,7 @@ import {
   SERVICE_CARDS,
   type InquirySubmission,
   type RoutePath,
+  toHref,
 } from '../data/agapeData';
 import { ResilientImage } from '../components/ResilientImage';
 import { IncludedGrid } from '../components/IncludedGrid';
@@ -272,7 +273,7 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
                   Zatraži posni meni
                 </button>
                 <a
-                  href="/ketering-mladenovac#posna-trpeza"
+                  href={toHref("/ketering-mladenovac#posna-trpeza")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/ketering-mladenovac', 'posna-trpeza');

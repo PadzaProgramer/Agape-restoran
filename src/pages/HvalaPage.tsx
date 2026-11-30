@@ -1,5 +1,7 @@
 import { CheckCircle2, Phone, MessageCircle, ArrowLeft } from 'lucide-react';
-import { CONTACT, type InquirySubmission, type RoutePath } from '../data/agapeData';
+import { CONTACT, type InquirySubmission, type RoutePath,
+  toHref,
+} from '../data/agapeData';
 
 interface HvalaPageProps {
   submission: InquirySubmission | null;
@@ -15,6 +17,8 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
 
   const viberHref = `viber://chat?number=%2B${CONTACT.phoneCateringViber}&draft=${viberText}`;
 
+  const dostavljeno = submission?.dostavljeno ?? false;
+
   return (
     <section className="py-20 lg:py-[120px] agape-fade">
       <div className="max-w-[760px] mx-auto px-5 sm:px-8">
@@ -22,20 +26,34 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
           <CheckCircle2 className="w-11 h-11 text-[#4A5D45]" strokeWidth={1.4} />
 
           <h1 className="mt-5 font-serif text-[32px] sm:text-[40px] leading-[1.18] font-semibold text-[#3D2B1F]">
-            Hvala na upitu
+            {dostavljeno ? 'Hvala na upitu' : 'Upit je spreman — pošaljite ga'}
           </h1>
 
-          {/* Exact automated confirmation wording from PDF page 9 */}
-          <p className="mt-4 text-[18px] text-[#3D2B1F] leading-relaxed">
-            Primili smo vaše podatke i javljamo se u roku od 24 sata. Ako vam treba brže — pozovite{' '}
-            <a
-              href={CONTACT.phoneCateringHref}
-              className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
-            >
-              {CONTACT.phoneCatering}
-            </a>
-            .
-          </p>
+          {dostavljeno ? (
+            <p className="mt-4 text-[18px] text-[#3D2B1F] leading-relaxed">
+              Primili smo vaše podatke i javljamo se u roku od 24 sata. Ako vam treba brže —
+              pozovite{' '}
+              <a
+                href={CONTACT.phoneCateringHref}
+                className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
+              >
+                {CONTACT.phoneCatering}
+              </a>
+              .
+            </p>
+          ) : (
+            <p className="mt-4 text-[18px] text-[#3D2B1F] leading-relaxed">
+              Ostao je još jedan korak. Vaš upit je pripremljen ispod — pošaljite ga dugmetom
+              „Pošalji na Viber" ili nas pozovite na{' '}
+              <a
+                href={CONTACT.phoneCateringHref}
+                className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
+              >
+                {CONTACT.phoneCatering}
+              </a>
+              . Javljamo se u roku od 24 sata.
+            </p>
+          )}
 
           {submission && (
             <div className="mt-8 pt-6 border-t border-[#E8DFD0]">
@@ -81,24 +99,32 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
 
           <div className="mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
             <a
+              href={viberHref}
+              className={
+                dostavljeno
+                  ? 'inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors order-2'
+                  : 'inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors'
+              }
+            >
+              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+              <span>{dostavljeno ? 'Pošalji i na Viber' : 'Pošalji na Viber'}</span>
+            </a>
+            <a
               href={CONTACT.phoneCateringHref}
-              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors tabular-nums"
+              className={
+                dostavljeno
+                  ? 'inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors order-1 tabular-nums'
+                  : 'inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors tabular-nums'
+              }
             >
               <Phone className="w-4 h-4" strokeWidth={1.5} />
               <span>Pozovi {CONTACT.phoneCatering}</span>
-            </a>
-            <a
-              href={viberHref}
-              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
-              <span>Pošalji i na Viber</span>
             </a>
           </div>
 
           <div className="mt-8 pt-6 border-t border-[#E8DFD0]">
             <a
-              href="/"
+              href={toHref("/")}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');

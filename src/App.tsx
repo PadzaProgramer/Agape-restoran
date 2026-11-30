@@ -3,6 +3,7 @@ import {
   CONTACT,
   PAGE_META,
   type InquirySubmission,
+  toHref,
   type RoutePath,
 } from './data/agapeData';
 import { Header } from './components/Header';
@@ -15,7 +16,11 @@ import { SlatkiStoPage } from './pages/SlatkiStoPage';
 import { HvalaPage } from './pages/HvalaPage';
 
 function normalizePath(pathname: string): RoutePath {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const withoutBase = base && pathname.startsWith(base)
+    ? pathname.slice(base.length)
+    : pathname;
+  const clean = withoutBase.replace(/\/+$/, '') || '/';
   if (
     clean === '/' ||
     clean === '/ketering-mladenovac' ||
@@ -137,8 +142,9 @@ export default function App() {
   }, [currentPath]);
 
   const navigate = useCallback((path: RoutePath, hash?: string) => {
-    const targetUrl = hash ? `${path}#${hash}` : path;
-    if (window.location.pathname !== path || window.location.hash !== (hash ? `#${hash}` : '')) {
+    const href = toHref(path);
+    const targetUrl = hash ? `${href}#${hash}` : href;
+    if (normalizePath(window.location.pathname) !== path || window.location.hash !== (hash ? `#${hash}` : '')) {
       window.history.pushState({}, '', targetUrl);
     }
     setCurrentPath(path);
