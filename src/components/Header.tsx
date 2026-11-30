@@ -12,6 +12,7 @@ interface HeaderProps {
 
 const NAV_ITEMS: Array<{ label: string; path: RoutePath; isContact?: boolean }> = [
   { label: 'Početna', path: '/' },
+  { label: 'Jelovnik', path: '/jelovnik' },
   { label: 'Ketering', path: '/ketering-mladenovac' },
   { label: 'Proslave', path: '/proslave' },
   { label: 'Slatki sto', path: '/slatki-sto' },

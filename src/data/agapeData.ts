@@ -1,5 +1,6 @@
 export type RoutePath =
   | '/'
+  | '/jelovnik'
   | '/ketering-mladenovac'
   | '/proslave'
   | '/slatki-sto'
@@ -763,6 +764,13 @@ export const PAGE_META: Record<
     description:
       'Proslave u sali i bašti, kompletan ketering sa postavkom, posna trpeza i slatki sto u Mladenovcu i okolini. Odgovaramo u roku od 24 sata.',
     schemaType: 'Restaurant',
+  },
+  '/jelovnik': {
+    title: 'Jelovnik — Restoran Agape Mladenovac',
+    description:
+      'Ceo jelovnik Restorana Agape u Mladenovcu: kuvana jela, roštilj, jela po porudžbini, riba, salate i posna ponuda, sa cenama u dinarima.',
+    schemaType: 'Service',
+    serviceName: 'Jelovnik restorana Agape',
   },
   '/ketering-mladenovac': {
     title: 'Ketering Mladenovac — Kompletna postavka i hrana | Agape',

@@ -1,0 +1,222 @@
+import { useMemo, useState } from 'react';
+import { Search, Phone, X } from 'lucide-react';
+import { CONTACT, toHref, type RoutePath } from '../data/agapeData';
+import { JELOVNIK, JELOVNIK_KATEGORIJE, formatirajCenu, type Jelo } from '../data/jelovnik';
+import { ResilientImage } from '../components/ResilientImage';
+
+interface JelovnikPageProps {
+  onNavigate: (path: RoutePath, hash?: string) => void;
+}
+
+function normalizuj(tekst: string): string {
+  return tekst
+    .toLowerCase()
+    .replace(/š/g, 's')
+    .replace(/đ/g, 'dj')
+    .replace(/č|ć/g, 'c')
+    .replace(/ž/g, 'z');
+}
+
+function JeloKartica({ jelo }: { jelo: Jelo }) {
+  return (
+    <li className="flex gap-4 py-5 border-b border-[#E5DBC9] last:border-b-0">
+      {jelo.slika ? (
+        <div className="shrink-0 w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] rounded-[6px] overflow-hidden bg-[#EFE6D6]">
+          <ResilientImage src={jelo.slika} alt={jelo.naziv} />
+        </div>
+      ) : null}
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-serif text-[18px] sm:text-[20px] font-semibold text-[#3D2B1F] leading-snug">
+            {jelo.naziv}
+          </h3>
+          <span className="shrink-0 text-[16px] sm:text-[17px] font-semibold text-[#3D2B1F] tabular-nums">
+            {formatirajCenu(jelo.cena)}
+          </span>
+        </div>
+
+        {jelo.opis ? (
+          <p className="mt-1.5 text-[15px] text-[#6B5B4E] leading-relaxed">{jelo.opis}</p>
+        ) : null}
+
+        {jelo.posno ? (
+          <span className="inline-block mt-2.5 px-2.5 py-1 text-[12px] font-medium tracking-wide uppercase text-[#4A5D45] bg-[#4A5D45]/10 rounded-[3px]">
+            Posno
+          </span>
+        ) : null}
+      </div>
+    </li>
+  );
+}
+
+export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
+  const [kategorija, setKategorija] = useState<string>('Sve');
+  const [pretraga, setPretraga] = useState('');
+  const [samoPosno, setSamoPosno] = useState(false);
+
+  const filtrirana = useMemo(() => {
+    const q = normalizuj(pretraga.trim());
+    return JELOVNIK.filter((j) => {
+      if (kategorija !== 'Sve' && j.kategorija !== kategorija) return false;
+      if (samoPosno && !j.posno) return false;
+      if (!q) return true;
+      return normalizuj(j.naziv + ' ' + j.opis).includes(q);
+    });
+  }, [kategorija, pretraga, samoPosno]);
+
+  const poKategorijama = useMemo(() => {
+    const mapa = new Map<string, Jelo[]>();
+    for (const j of filtrirana) {
+      const lista = mapa.get(j.kategorija);
+      if (lista) lista.push(j);
+      else mapa.set(j.kategorija, [j]);
+    }
+    return [...mapa.entries()];
+  }, [filtrirana]);
+
+  const tabovi = ['Sve', ...JELOVNIK_KATEGORIJE];
+
+  return (
+    <div className="agape-fade">
+      <section className="pt-14 pb-10 lg:pt-20 lg:pb-12 border-b border-[#E5DBC9]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <p className="text-[14px] tracking-[0.12em] uppercase text-[#B88A3E]">
+            Kosmajska 21 · Mladenovac
+          </p>
+          <h1 className="mt-3 font-serif text-[34px] sm:text-[44px] leading-[1.14] font-semibold text-[#3D2B1F] max-w-3xl">
+            Jelovnik restorana Agape
+          </h1>
+          <p className="mt-4 text-[17px] text-[#6B5B4E] max-w-2xl leading-relaxed">
+            Kuvana jela, roštilj, jela po porudžbini i posna ponuda. Za proslave i ketering
+            sastavljamo trpezu po dogovoru — pozovite nas i recite šta planirate.
+          </p>
+
+          <div className="mt-7 flex flex-col sm:flex-row gap-3">
+            <a
+              href={CONTACT.phoneRestaurantHref}
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors tabular-nums"
+            >
+              <Phone className="w-4 h-4" strokeWidth={1.5} />
+              <span>Poruči na {CONTACT.phoneRestaurant}</span>
+            </a>
+            <a
+              href={toHref('/')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/', 'upit');
+              }}
+              className="inline-flex items-center justify-center min-h-[50px] px-6 text-[16px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors"
+            >
+              Trpeza za proslavu
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div className="sticky top-16 md:top-[74px] z-30 bg-[#F7F1E6] border-b border-[#E5DBC9] shadow-[0_2px_8px_rgba(61,43,31,0.06)]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-3.5">
+          <div className="flex gap-2.5 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {tabovi.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setKategorija(t)}
+                aria-pressed={kategorija === t}
+                className={`shrink-0 min-h-[38px] px-4 text-[14px] font-medium rounded-full border transition-colors cursor-pointer ${
+                  kategorija === t
+                    ? 'bg-[#3D2B1F] text-[#FDFBF7] border-[#3D2B1F]'
+                    : 'bg-transparent text-[#6B5B4E] border-[#D9CDB8] hover:border-[#B88A3E] hover:text-[#3D2B1F]'
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-3 flex flex-col sm:flex-row gap-2.5">
+            <div className="relative flex-1">
+              <Search
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B5B4E]"
+                strokeWidth={1.5}
+              />
+              <input
+                type="search"
+                value={pretraga}
+                onChange={(e) => setPretraga(e.target.value)}
+                placeholder="Pretražite jelo (npr. ćevapi, pasulj, palačinke)"
+                aria-label="Pretraga jelovnika"
+                className="w-full min-h-[46px] pl-10 pr-10 text-[16px] text-[#3D2B1F] bg-[#FDFBF7] border border-[#E8DFD0] rounded-[4px] placeholder:text-[#6B5B4E]/65 focus:outline-none focus:border-[#B88A3E]"
+              />
+              {pretraga ? (
+                <button
+                  type="button"
+                  onClick={() => setPretraga('')}
+                  aria-label="Obriši pretragu"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center text-[#6B5B4E] hover:text-[#3D2B1F] cursor-pointer"
+                >
+                  <X className="w-4 h-4" strokeWidth={1.5} />
+                </button>
+              ) : null}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSamoPosno((v) => !v)}
+              aria-pressed={samoPosno}
+              className={`shrink-0 min-h-[46px] px-5 text-[15px] font-medium rounded-[4px] border transition-colors cursor-pointer ${
+                samoPosno
+                  ? 'bg-[#4A5D45] text-[#FDFBF7] border-[#4A5D45]'
+                  : 'bg-transparent text-[#6B5B4E] border-[#D9CDB8] hover:border-[#4A5D45] hover:text-[#3D2B1F]'
+              }`}
+            >
+              Samo posno
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section className="py-10 lg:py-14">
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8">
+          {filtrirana.length === 0 ? (
+            <div className="py-16 text-center">
+              <p className="font-serif text-[22px] text-[#3D2B1F]">Nema jela za ovu pretragu</p>
+              <p className="mt-2.5 text-[16px] text-[#6B5B4E]">
+                Probajte drugi pojam ili nas pozovite — spremamo i van jelovnika.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setPretraga('');
+                  setKategorija('Sve');
+                  setSamoPosno(false);
+                }}
+                className="mt-5 min-h-[46px] px-5 text-[15px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors cursor-pointer"
+              >
+                Prikaži ceo jelovnik
+              </button>
+            </div>
+          ) : (
+            poKategorijama.map(([kat, jela]) => (
+              <div key={kat} className="mb-12 last:mb-0">
+                <h2 className="font-serif text-[26px] sm:text-[30px] font-semibold text-[#3D2B1F] pb-3 border-b-2 border-[#B88A3E]">
+                  {kat}
+                </h2>
+                <ul className="mt-1">
+                  {jela.map((j) => (
+                    <JeloKartica key={j.id} jelo={j} />
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+
+          <p className="mt-12 pt-6 border-t border-[#E5DBC9] text-[14px] text-[#6B5B4E] leading-relaxed">
+            Cene su izražene u dinarima. Za informacije o alergenima pitajte osoblje pre
+            poručivanja. Za proslave i ketering trpeza se dogovara posebno.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -11,6 +11,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { HomePage } from './pages/HomePage';
+import { JelovnikPage } from './pages/JelovnikPage';
 import { KeteringPage } from './pages/KeteringPage';
 import { ProslavePage } from './pages/ProslavePage';
 import { SlatkiStoPage } from './pages/SlatkiStoPage';
@@ -24,6 +25,7 @@ function normalizePath(pathname: string): RoutePath {
   const clean = withoutBase.replace(/\/+$/, '') || '/';
   if (
     clean === '/' ||
+    clean === '/jelovnik' ||
     clean === '/ketering-mladenovac' ||
     clean === '/proslave' ||
     clean === '/slatki-sto' ||
@@ -196,6 +198,7 @@ export default function App() {
         {currentPath === '/' && (
           <HomePage onNavigate={navigate} onInquirySuccess={handleInquirySuccess} />
         )}
+        {currentPath === '/jelovnik' && <JelovnikPage onNavigate={navigate} />}
         {currentPath === '/ketering-mladenovac' && (
           <KeteringPage onNavigate={navigate} onInquirySuccess={handleInquirySuccess} />
         )}
