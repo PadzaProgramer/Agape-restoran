@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Search, Phone, X } from 'lucide-react';
+import { Search, Phone, X, ChevronDown } from 'lucide-react';
 import { CONTACT, asset, toHref, type RoutePath } from '../data/agapeData';
 import { JELOVNIK, JELOVNIK_KATEGORIJE, formatirajCenu, type Jelo } from '../data/jelovnik';
 import { ResilientImage } from '../components/ResilientImage';
@@ -30,9 +30,9 @@ function JeloKartica({ jelo, onOtvori }: { jelo: Jelo; onOtvori: () => void }) {
         type="button"
         onClick={onOtvori}
         aria-label={`Otvori ${jelo.naziv} i dodaj napomenu o pripremi`}
-        className="w-full flex gap-4 py-5 text-left rounded-[4px] hover:bg-[#3D2B1F]/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88A3E] transition-colors cursor-pointer">
+        className="w-full flex gap-4 py-4 text-left rounded-[4px] hover:bg-[#3D2B1F]/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88A3E] transition-colors cursor-pointer">
       {jelo.slika ? (
-        <div className="shrink-0 w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] rounded-[6px] overflow-hidden bg-[#EFE6D6]">
+        <div className="shrink-0 w-[72px] h-[72px] sm:w-[96px] sm:h-[96px] rounded-[6px] overflow-hidden bg-[#EFE6D6]">
           <ResilientImage
             src={asset(jelo.slika)}
             alt={jelo.slikaPolje === undefined ? jelo.naziv : `${jelo.naziv} — ilustrativni prikaz`}
@@ -80,6 +80,13 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
   const [otvorenoJelo, setOtvorenoJelo] = useState<Jelo | null>(null);
   const [stavke, setStavke] = useState<StavkaPorudzbine[]>([]);
   const [porudzbinaOtvorena, setPorudzbinaOtvorena] = useState(false);
+  const [otvoreneKategorije, setOtvoreneKategorije] = useState<string[]>([]);
+
+  const prebaciKategoriju = useCallback((kat: string) => {
+    setOtvoreneKategorije((prethodne) =>
+      prethodne.includes(kat) ? prethodne.filter((k) => k !== kat) : [...prethodne, kat],
+    );
+  }, []);
 
   const dodajUPorudzbinu = useCallback(
     (jelo: Jelo, kolicina: number, napomena: string) => {
@@ -122,22 +129,30 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
 
   const tabovi = ['Sve', ...JELOVNIK_KATEGORIJE];
 
+  // Kategorije se sklapaju samo u pregledu 'Sve' bez pretrage — tada gost prvo
+  // vidi ceo spisak kategorija, pa otvori onu koja mu treba.
+  const sklapanjeAktivno = kategorija === 'Sve' && !pretraga.trim() && !samoPosno;
+
   return (
     <div className="agape-fade">
-      <section className="pt-14 pb-10 lg:pt-20 lg:pb-12 border-b border-[#E5DBC9]">
+      <section className="pt-9 pb-7 lg:pt-20 lg:pb-12 border-b border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <p className="text-[14px] tracking-[0.12em] uppercase text-[#B88A3E]">
             Kosmajska 21 · Mladenovac
           </p>
-          <h1 className="mt-3 font-serif text-[34px] sm:text-[44px] leading-[1.14] font-semibold text-[#3D2B1F] max-w-3xl">
+          <h1 className="mt-2 font-serif text-[30px] sm:text-[44px] leading-[1.14] font-semibold text-[#3D2B1F] max-w-3xl">
             Jelovnik restorana Agape
           </h1>
-          <p className="mt-4 text-[17px] text-[#6B5B4E] max-w-2xl leading-relaxed">
-            Kuvana jela, roštilj, jela po porudžbini i posna ponuda. Za proslave i ketering
-            sastavljamo trpezu po dogovoru — pozovite nas i recite šta planirate.
+          <p className="mt-3 text-[16px] sm:text-[17px] text-[#6B5B4E] max-w-2xl leading-relaxed">
+            Kuvana jela, roštilj, jela po porudžbini i posna ponuda.
+            <span className="hidden sm:inline">
+              {' '}
+              Za proslave i ketering sastavljamo trpezu po dogovoru — pozovite nas i recite šta
+              planirate.
+            </span>
           </p>
 
-          <div className="mt-7 flex flex-col sm:flex-row gap-3">
+          <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <a
               href={CONTACT.phoneRestaurantHref}
               className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors tabular-nums"
@@ -221,8 +236,15 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
         </div>
       </div>
 
-      <section className="py-10 lg:py-14">
+      <section className="py-8 lg:py-14">
         <div className="max-w-[860px] mx-auto px-5 sm:px-8">
+          {sklapanjeAktivno && filtrirana.length > 0 ? (
+            <p className="mb-5 text-[14px] text-[#6B5B4E] leading-relaxed">
+              Dodirnite kategoriju da je otvorite, pa jelo — uz svako možete dodati napomenu o
+              pripremi i sastaviti porudžbinu.
+            </p>
+          ) : null}
+
           {filtrirana.length === 0 ? (
             <div className="py-16 text-center">
               <p className="font-serif text-[22px] text-[#3D2B1F]">Nema jela za ovu pretragu</p>
@@ -242,18 +264,47 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
               </button>
             </div>
           ) : (
-            poKategorijama.map(([kat, jela]) => (
-              <div key={kat} className="mb-12 last:mb-0">
-                <h2 className="font-serif text-[26px] sm:text-[30px] font-semibold text-[#3D2B1F] pb-3 border-b-2 border-[#B88A3E]">
-                  {kat}
-                </h2>
-                <ul className="mt-1">
-                  {jela.map((j) => (
-                    <JeloKartica key={j.id} jelo={j} onOtvori={() => setOtvorenoJelo(j)} />
-                  ))}
-                </ul>
-              </div>
-            ))
+            poKategorijama.map(([kat, jela]) => {
+              const otvorena = !sklapanjeAktivno || otvoreneKategorije.includes(kat);
+              return (
+                <div key={kat} className={sklapanjeAktivno ? 'mb-2 last:mb-0' : 'mb-12 last:mb-0'}>
+                  {sklapanjeAktivno ? (
+                    <button
+                      type="button"
+                      onClick={() => prebaciKategoriju(kat)}
+                      aria-expanded={otvorena}
+                      aria-controls={`kat-${kat}`}
+                      className="w-full flex items-center justify-between gap-4 py-3 sm:py-4 border-b-2 border-[#B88A3E] text-left cursor-pointer group"
+                    >
+                      <span className="font-serif text-[20px] sm:text-[26px] font-semibold text-[#3D2B1F] group-hover:text-[#B88A3E] transition-colors">
+                        {kat}
+                      </span>
+                      <span className="shrink-0 inline-flex items-center gap-3">
+                        <span className="text-[14px] text-[#6B5B4E] tabular-nums">{jela.length}</span>
+                        <ChevronDown
+                          className={`w-5 h-5 text-[#6B5B4E] transition-transform duration-200 ${
+                            otvorena ? 'rotate-180' : ''
+                          }`}
+                          strokeWidth={1.6}
+                        />
+                      </span>
+                    </button>
+                  ) : (
+                    <h2 className="font-serif text-[26px] sm:text-[30px] font-semibold text-[#3D2B1F] pb-3 border-b-2 border-[#B88A3E]">
+                      {kat}
+                    </h2>
+                  )}
+
+                  {otvorena ? (
+                    <ul id={`kat-${kat}`} className="mt-1">
+                      {jela.map((j) => (
+                        <JeloKartica key={j.id} jelo={j} onOtvori={() => setOtvorenoJelo(j)} />
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              );
+            })
           )}
 
           <p className="mt-12 pt-6 border-t border-[#E5DBC9] text-[14px] text-[#6B5B4E] leading-relaxed">
