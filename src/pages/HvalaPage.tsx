@@ -1,4 +1,5 @@
-import { CheckCircle2, Phone, MessageCircle, ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, Phone, MessageCircle, ArrowLeft, Copy, Check } from 'lucide-react';
 import { CONTACT, type InquirySubmission, type RoutePath,
   toHref,
 } from '../data/agapeData';
@@ -9,13 +10,47 @@ interface HvalaPageProps {
 }
 
 export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
-  const viberText = submission
-    ? encodeURIComponent(
-        `Zdravo, upravo sam poslao/la upit na sajtu Restoran Agape (${submission.tipDogadjaja}, ${submission.gde}, datum: ${submission.datum}, gostiju: ${submission.brojGostiju}). Ime: ${submission.ime}, tel: ${submission.telefon}.`,
-      )
-    : encodeURIComponent('Zdravo, poslao/la sam upit za proslavu/ketering putem sajta Restoran Agape.');
+  const [kopirano, setKopirano] = useState(false);
 
-  const viberHref = `viber://chat?number=%2B${CONTACT.phoneCateringViber}&draft=${viberText}`;
+  const tekstUpita = submission
+    ? [
+        'Upit sa sajta Restorana Agape',
+        '',
+        `Ime: ${submission.ime}`,
+        `Telefon: ${submission.telefon}`,
+        submission.imejl ? `Imejl: ${submission.imejl}` : '',
+        `Tip događaja: ${submission.tipDogadjaja}`,
+        `Gde: ${submission.gde}`,
+        `Datum: ${submission.datum}`,
+        `Broj gostiju: ${submission.brojGostiju}`,
+        submission.poruka ? `Napomena: ${submission.poruka}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : 'Zdravo, šaljem upit za proslavu / ketering preko sajta Restorana Agape.';
+
+  const viberHref = `viber://chat?number=%2B${CONTACT.phoneRestaurantViber}&draft=${encodeURIComponent(
+    tekstUpita,
+  )}`;
+
+  const kopirajUpit = async () => {
+    try {
+      await navigator.clipboard.writeText(tekstUpita);
+    } catch {
+      // Stariji pregledaci i stranice bez dozvole za clipboard
+      const polje = document.createElement('textarea');
+      polje.value = tekstUpita;
+      polje.setAttribute('readonly', '');
+      polje.style.position = 'fixed';
+      polje.style.opacity = '0';
+      document.body.appendChild(polje);
+      polje.select();
+      document.execCommand('copy');
+      document.body.removeChild(polje);
+    }
+    setKopirano(true);
+    window.setTimeout(() => setKopirano(false), 2500);
+  };
 
   const dostavljeno = submission?.dostavljeno ?? false;
 
@@ -34,10 +69,10 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               Primili smo vaše podatke i javljamo se u roku od 24 sata. Ako vam treba brže —
               pozovite{' '}
               <a
-                href={CONTACT.phoneCateringHref}
+                href={CONTACT.phoneRestaurantHref}
                 className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
               >
-                {CONTACT.phoneCatering}
+                {CONTACT.phoneRestaurant}
               </a>
               .
             </p>
@@ -46,10 +81,10 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               Ostao je još jedan korak. Vaš upit je pripremljen ispod — pošaljite ga dugmetom
               „Pošalji na Viber" ili nas pozovite na{' '}
               <a
-                href={CONTACT.phoneCateringHref}
+                href={CONTACT.phoneRestaurantHref}
                 className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
               >
-                {CONTACT.phoneCatering}
+                {CONTACT.phoneRestaurant}
               </a>
               . Javljamo se u roku od 24 sata.
             </p>
@@ -110,7 +145,7 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               <span>{dostavljeno ? 'Pošalji i na Viber' : 'Pošalji na Viber'}</span>
             </a>
             <a
-              href={CONTACT.phoneCateringHref}
+              href={CONTACT.phoneRestaurantHref}
               className={
                 dostavljeno
                   ? 'inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors order-1 tabular-nums'
@@ -118,9 +153,26 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               }
             >
               <Phone className="w-4 h-4" strokeWidth={1.5} />
-              <span>Pozovi {CONTACT.phoneCatering}</span>
+              <span>Pozovi {CONTACT.phoneRestaurant}</span>
             </a>
           </div>
+
+          {!dostavljeno ? (
+            <button
+              type="button"
+              onClick={kopirajUpit}
+              className="mt-3.5 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 text-[15px] font-medium text-[#6B5B4E] border border-[#D9CDB8] hover:border-[#B88A3E] hover:text-[#3D2B1F] rounded-[4px] transition-colors cursor-pointer"
+            >
+              {kopirano ? (
+                <Check className="w-4 h-4 text-[#4A5D45]" strokeWidth={1.8} />
+              ) : (
+                <Copy className="w-4 h-4" strokeWidth={1.5} />
+              )}
+              <span aria-live="polite">
+                {kopirano ? 'Upit je kopiran' : 'Kopiraj upit za poruku'}
+              </span>
+            </button>
+          ) : null}
 
           <div className="mt-8 pt-6 border-t border-[#E8DFD0]">
             <a
