@@ -1,8 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Search, Phone, X } from 'lucide-react';
 import { CONTACT, asset, toHref, type RoutePath } from '../data/agapeData';
 import { JELOVNIK, JELOVNIK_KATEGORIJE, formatirajCenu, type Jelo } from '../data/jelovnik';
 import { ResilientImage } from '../components/ResilientImage';
+import { JeloModal } from '../components/JeloModal';
+import {
+  Porudzbina,
+  TrakaPorudzbine,
+  type StavkaPorudzbine,
+} from '../components/Porudzbina';
 
 interface JelovnikPageProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -17,9 +23,14 @@ function normalizuj(tekst: string): string {
     .replace(/ž/g, 'z');
 }
 
-function JeloKartica({ jelo }: { jelo: Jelo }) {
+function JeloKartica({ jelo, onOtvori }: { jelo: Jelo; onOtvori: () => void }) {
   return (
-    <li className="flex gap-4 py-5 border-b border-[#E5DBC9] last:border-b-0">
+    <li className="border-b border-[#E5DBC9] last:border-b-0">
+      <button
+        type="button"
+        onClick={onOtvori}
+        aria-label={`Otvori ${jelo.naziv} i dodaj napomenu o pripremi`}
+        className="w-full flex gap-4 py-5 text-left rounded-[4px] hover:bg-[#3D2B1F]/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88A3E] transition-colors cursor-pointer">
       {jelo.slika ? (
         <div className="shrink-0 w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] rounded-[6px] overflow-hidden bg-[#EFE6D6]">
           <ResilientImage
@@ -57,6 +68,7 @@ function JeloKartica({ jelo }: { jelo: Jelo }) {
           </span>
         ) : null}
       </div>
+      </button>
     </li>
   );
 }
@@ -65,6 +77,28 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
   const [kategorija, setKategorija] = useState<string>('Sve');
   const [pretraga, setPretraga] = useState('');
   const [samoPosno, setSamoPosno] = useState(false);
+  const [otvorenoJelo, setOtvorenoJelo] = useState<Jelo | null>(null);
+  const [stavke, setStavke] = useState<StavkaPorudzbine[]>([]);
+  const [porudzbinaOtvorena, setPorudzbinaOtvorena] = useState(false);
+
+  const dodajUPorudzbinu = useCallback(
+    (jelo: Jelo, kolicina: number, napomena: string) => {
+      setStavke((prethodne) => [
+        ...prethodne,
+        { kljuc: `${jelo.id}-${Date.now()}`, jelo, kolicina, napomena },
+      ]);
+      setOtvorenoJelo(null);
+    },
+    [],
+  );
+
+  const ukloniIzPorudzbine = useCallback((kljuc: string) => {
+    setStavke((prethodne) => {
+      const ostale = prethodne.filter((s) => s.kljuc !== kljuc);
+      if (ostale.length === 0) setPorudzbinaOtvorena(false);
+      return ostale;
+    });
+  }, []);
 
   const filtrirana = useMemo(() => {
     const q = normalizuj(pretraga.trim());
@@ -215,7 +249,7 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
                 </h2>
                 <ul className="mt-1">
                   {jela.map((j) => (
-                    <JeloKartica key={j.id} jelo={j} />
+                    <JeloKartica key={j.id} jelo={j} onOtvori={() => setOtvorenoJelo(j)} />
                   ))}
                 </ul>
               </div>
@@ -228,6 +262,24 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
           </p>
         </div>
       </section>
+
+      <TrakaPorudzbine stavke={stavke} onOtvori={() => setPorudzbinaOtvorena(true)} />
+
+      {otvorenoJelo ? (
+        <JeloModal
+          jelo={otvorenoJelo}
+          onZatvori={() => setOtvorenoJelo(null)}
+          onDodaj={(kolicina, napomena) => dodajUPorudzbinu(otvorenoJelo, kolicina, napomena)}
+        />
+      ) : null}
+
+      {porudzbinaOtvorena && stavke.length > 0 ? (
+        <Porudzbina
+          stavke={stavke}
+          onZatvori={() => setPorudzbinaOtvorena(false)}
+          onUkloni={ukloniIzPorudzbine}
+        />
+      ) : null}
     </div>
   );
 }

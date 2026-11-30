@@ -60,6 +60,7 @@ export const CONTACT = {
   city: 'Mladenovac',
   phoneRestaurant: '060 091 1172',
   phoneRestaurantHref: 'tel:+381600911172',
+  phoneRestaurantViber: '381600911172',
   phoneCatering: '064 910 0558',
   phoneCateringHref: 'tel:+381649100558',
   phoneCateringViber: '381649100558',
