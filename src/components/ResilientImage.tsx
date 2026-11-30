@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Utensils } from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
+  style?: CSSProperties;
   objectPosition?: string;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'auto' | 'low';
@@ -14,6 +15,7 @@ export function ResilientImage({
   src,
   alt,
   className = 'w-full h-full object-cover',
+  style,
   objectPosition = 'center center',
   loading = 'lazy',
   fetchPriority = 'auto',
@@ -46,7 +48,7 @@ export function ResilientImage({
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
-      style={{ objectPosition }}
+      style={{ objectPosition, ...style }}
     />
   );
 }

@@ -9,13 +9,10 @@ export interface Jelo {
   opis: string;
   cena: number;
   posno: boolean;
-  /**
-   * Putanja do fotografije jela; prazno znaci da fotografija jos ne postoji
-   * i kartica se tada prikazuje bez slike (bez prazne sive kutije).
-   * Kada stignu fotografije: stavi fajl u public/assets/jela/ i ovde upisi
-   * "/assets/jela/<naziv-fajla>.jpg".
-   */
+  /** Putanja do originalne fotografije ili optimizovanog atlasa ilustracija. */
   slika: string;
+  /** Polje 0–8 u atlasu 3 × 3; izostavljeno za originalne fotografije. */
+  slikaPolje?: number;
 }
 
 export const JELOVNIK_KATEGORIJE: string[] = [
@@ -43,7 +40,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "dnevni-meni--snicla",
@@ -52,7 +50,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "dnevni-meni--pileci-file",
@@ -61,7 +60,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/aistudio/624587571_18310621876264413_3850377274641032054_n_828cdf56.jpg"
   },
   {
     "id": "dnevni-meni--bela-vesalica",
@@ -70,7 +69,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "dnevni-meni--kobasica",
@@ -79,7 +79,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "dnevni-meni--pohovani-pileci-stapici",
@@ -88,7 +89,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "dnevni-meni--piletina-u-pecurka-sosu",
@@ -97,7 +99,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "dnevni-meni--pilece-rolnice-sa-slaninom",
@@ -106,7 +109,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "dnevni-meni--pljeskavica",
@@ -115,7 +119,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-1.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "dnevni-meni--becka-snicla",
@@ -124,7 +129,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "dnevni-meni--pohovani-kackavalj",
@@ -133,7 +139,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 490,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "dnevni-meni--oslic-sa-krompir-salatom",
@@ -142,7 +149,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": true,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "kuvana-jela--svinjski-gulas",
@@ -151,7 +159,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "kuvana-jela--prebranac-sa-kobasicom",
@@ -160,7 +169,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "kuvana-jela--pasulj-sa-slaninom",
@@ -169,7 +179,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "kuvana-jela--skembici-u-saftu",
@@ -178,7 +189,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 700,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "kuvana-jela--grasak-sa-piletinom",
@@ -187,7 +199,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "kuvana-jela--boranija-sa-piletinom",
@@ -196,7 +209,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-2.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "za-drustvo--rostilj",
@@ -205,7 +219,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Šnicla, vešalica, kobasica, ćevapi, pileće belo sa krompirom",
     "cena": 1300,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "dorucak--przenice",
@@ -214,7 +229,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "dorucak--virsle-kuvana-jaja-sir",
@@ -223,7 +239,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "dorucak--kobasica-hrenovka-sa-kuvanim-jajima",
@@ -232,7 +249,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 450,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "dorucak--sendvic-przenice",
@@ -241,7 +259,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Šunka, kačkavalj, pavlaka",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "dorucak--omlet-pecenica",
@@ -250,7 +269,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "dorucak--omlet-sir",
@@ -259,7 +279,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "dorucak--omlet-sunka",
@@ -268,7 +289,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "dorucak--omlet-pecurke",
@@ -277,7 +299,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-3.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "hladna-predjela--agape-meze-za-2-osobe",
@@ -286,7 +309,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1600,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "hladna-predjela--kajmak",
@@ -295,7 +319,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "150 g",
     "cena": 380,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "hladna-predjela--domaci-sir",
@@ -304,7 +329,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "200 g",
     "cena": 300,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "topla-predjela--pohovani-kackavalj",
@@ -313,7 +339,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 600,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "topla-predjela--grilovane-pecurke",
@@ -322,7 +349,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 600,
     "posno": true,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "corbe--juneca-corba",
@@ -331,7 +359,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 390,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "tradicionalna-jela--skembici-u-saftu",
@@ -340,7 +369,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 700,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "jela-po-porudzbini--svinjski-file-u-sosu",
@@ -349,7 +379,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "jela-po-porudzbini--medaljoni-od-svinjskog-filea-sa-kajmakom-i-prsutom",
@@ -358,7 +389,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1550,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-4.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "jela-po-porudzbini--becka-snicla",
@@ -367,7 +399,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 850,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "jela-po-porudzbini--karadjordjeva-snicla",
@@ -376,7 +409,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1200,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "jela-po-porudzbini--agape-piletina-za-2-osobe",
@@ -385,7 +419,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Slatko ljuti sos i tartar sos",
     "cena": 1550,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "jela-po-porudzbini--snicla-na-povrcu-sa-grill-sirom",
@@ -394,7 +429,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 850,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "jela-po-porudzbini--dimsi-piletina",
@@ -403,7 +439,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "jela-po-porudzbini--pileci-file-u-gorgonzola-sosu",
@@ -412,7 +449,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "jela-po-porudzbini--pileci-file-u-kari-sosu",
@@ -421,7 +459,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "jela-po-porudzbini--pileci-file-u-ananas-sosu",
@@ -430,7 +469,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "jela-sa-rostilja--cevapi",
@@ -439,7 +479,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 880,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-5.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "jela-sa-rostilja--pljeskavica",
@@ -448,7 +489,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 880,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "jela-sa-rostilja--punjena-pljeskavica",
@@ -457,7 +499,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 980,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "jela-sa-rostilja--leskovacki-ustipci",
@@ -466,7 +509,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 980,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "jela-sa-rostilja--zapeceni-cevapi",
@@ -475,7 +519,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Paprika, kajmak, beli luk",
     "cena": 1050,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "jela-sa-rostilja--poludimljena-rostilj-kobasica",
@@ -484,7 +529,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 880,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "jela-sa-rostilja--pileci-file-na-zaru",
@@ -493,7 +539,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 850,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/aistudio/624587571_18310621876264413_3850377274641032054_n_828cdf56.jpg"
   },
   {
     "id": "jela-sa-rostilja--punjeni-pileci-file",
@@ -502,7 +548,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 980,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "jela-sa-rostilja--rolovana-punjena-piletina-u-slanini",
@@ -511,7 +558,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1050,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "jela-sa-rostilja--vesalica",
@@ -520,7 +568,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1100,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-6.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "jela-sa-rostilja--agape-rostilj-za-2-osobe",
@@ -529,7 +578,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1600,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "riba--pastrmka",
@@ -538,7 +588,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Krompir salata",
     "cena": 1000,
     "posno": true,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "riba--panirani-oslic",
@@ -547,7 +598,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "350 g",
     "cena": 850,
     "posno": true,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "riba--girice",
@@ -556,7 +608,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "1 kg",
     "cena": 1000,
     "posno": true,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "salate--moravska-salata",
@@ -565,7 +618,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Paradajz, paprika, beli luk, domaći sir",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "salate--grcka",
@@ -574,7 +628,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "salate--sopska",
@@ -583,7 +638,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "salate--srpska",
@@ -592,7 +648,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 300,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "salate--krastavac",
@@ -601,7 +658,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-7.jpg",
+    "slikaPolje": 8
   },
   {
     "id": "salate--tarator",
@@ -610,7 +668,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Krastavac, beli luk, pavlaka",
     "cena": 300,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 0
   },
   {
     "id": "salate--pecena-paprika",
@@ -619,7 +678,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Krastavac, beli luk, pavlaka",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 1
   },
   {
     "id": "salate--ljuta-lucena-paprika",
@@ -628,7 +688,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "komad",
     "cena": 100,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 2
   },
   {
     "id": "salate--kiseli-kupus",
@@ -637,7 +698,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 3
   },
   {
     "id": "salate--paradajz",
@@ -646,7 +708,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 4
   },
   {
     "id": "palacinke--palacinka-sa-dzemom",
@@ -655,7 +718,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 5
   },
   {
     "id": "palacinke--palacinka-sa-medom",
@@ -664,7 +728,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 6
   },
   {
     "id": "palacinke--palacinka-sa-kremom-i-plazmom",
@@ -673,7 +738,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 7
   },
   {
     "id": "hleb--lepinja",
@@ -682,7 +748,8 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 70,
     "posno": false,
-    "slika": ""
+    "slika": "/assets/jela/meni-8.jpg",
+    "slikaPolje": 8
   }
 ];
 

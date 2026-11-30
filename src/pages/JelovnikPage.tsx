@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search, Phone, X } from 'lucide-react';
-import { CONTACT, toHref, type RoutePath } from '../data/agapeData';
+import { CONTACT, asset, toHref, type RoutePath } from '../data/agapeData';
 import { JELOVNIK, JELOVNIK_KATEGORIJE, formatirajCenu, type Jelo } from '../data/jelovnik';
 import { ResilientImage } from '../components/ResilientImage';
 
@@ -22,7 +22,18 @@ function JeloKartica({ jelo }: { jelo: Jelo }) {
     <li className="flex gap-4 py-5 border-b border-[#E5DBC9] last:border-b-0">
       {jelo.slika ? (
         <div className="shrink-0 w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] rounded-[6px] overflow-hidden bg-[#EFE6D6]">
-          <ResilientImage src={jelo.slika} alt={jelo.naziv} />
+          <ResilientImage
+            src={asset(jelo.slika)}
+            alt={jelo.slikaPolje === undefined ? jelo.naziv : `${jelo.naziv} — ilustrativni prikaz`}
+            className={jelo.slikaPolje === undefined ? 'w-full h-full object-cover' : undefined}
+            style={jelo.slikaPolje === undefined ? undefined : {
+              width: '300%',
+              height: '300%',
+              maxWidth: 'none',
+              objectFit: 'fill',
+              transform: `translate(-${(jelo.slikaPolje % 3) * 100 / 3}%, -${Math.floor(jelo.slikaPolje / 3) * 100 / 3}%)`,
+            }}
+          />
         </div>
       ) : null}
 
@@ -212,7 +223,7 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
           )}
 
           <p className="mt-12 pt-6 border-t border-[#E5DBC9] text-[14px] text-[#6B5B4E] leading-relaxed">
-            Cene su izražene u dinarima. Za informacije o alergenima pitajte osoblje pre
+            Slike jela su ilustrativne, osim originalnih fotografija restorana. Cene su izražene u dinarima. Za informacije o alergenima pitajte osoblje pre
             poručivanja. Za proslave i ketering trpeza se dogovara posebno.
           </p>
         </div>
