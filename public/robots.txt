@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hvala
+
+Sitemap: https://restoranagape.rs/sitemap.xml

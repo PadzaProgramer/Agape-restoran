@@ -1,0 +1,6 @@
+{
+  "name": "Restoran Agape — Proslave i ketering Mladenovac",
+  "description": "Proslave u sali i bašti, kompletan ketering sa postavkom i slatki sto u Mladenovcu i okolini. Od prvog detalja do poslednjeg zalogaja.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
