@@ -68,7 +68,8 @@ export const CONTACT = {
   facebookUrl: 'https://www.facebook.com/restoranagapemladenovac',
   instagramUrl: 'https://www.instagram.com/restoranagape/',
   instagramHandle: '@restoranagape',
-  trckoUrl: 'https://trcko.rs',
+  // Profil Restorana Agape na Trcku, ne pocetna strana servisa.
+  trckoUrl: 'https://trcko.rs/meni?restaurant=78',
   mapsQueryUrl:
     'https://www.google.com/maps/search/?api=1&query=Restoran+Agape+Kosmajska+21+Mladenovac',
   mapsEmbedUrl:
