@@ -6,6 +6,7 @@ import {
   toHref,
   type RoutePath,
 } from './data/agapeData';
+import { DemoBanner } from './components/DemoBanner';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileStickyBar } from './components/MobileStickyBar';
@@ -75,7 +76,10 @@ export default function App() {
     if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
 
     let robotsEl = document.querySelector('meta[name="robots"]');
-    if (meta.noindex) {
+    // Demo verzija se nikad ne indeksira — sajt lokala koji jos nije prihvatio predlog
+    // ne sme da se pojavi u pretrazi.
+    const isDemo = import.meta.env.VITE_DEMO === 'true';
+    if (meta.noindex || isDemo) {
       if (!robotsEl) {
         robotsEl = document.createElement('meta');
         robotsEl.setAttribute('name', 'robots');
@@ -85,6 +89,14 @@ export default function App() {
     } else if (robotsEl) {
       robotsEl.remove();
     }
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', `${window.location.origin}${toHref(currentPath)}`);
 
     const jsonLdEl = document.getElementById('agape-jsonld');
     if (jsonLdEl && meta.schemaType !== 'None') {
@@ -177,6 +189,7 @@ export default function App() {
         Preskoči na glavni sadržaj
       </a>
 
+      <DemoBanner />
       <Header currentPath={currentPath} onNavigate={navigate} />
 
       <main id="sadrzaj" className="flex-1">

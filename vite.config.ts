@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // "/" za sopstveni domen (restoranagape.rs), "/Agape-restoran/" za GitHub Pages demo.
+    // "/" za sopstveni domen (agaperestoran.rs), "/Agape-restoran/" za GitHub Pages demo.
     base: process.env.VITE_BASE || '/',
     plugins: [
       react(),
@@ -32,6 +32,20 @@ export default defineConfig(() => {
           const indexHtml = path.resolve(distDir, 'index.html');
           if (fs.existsSync(indexHtml)) {
             fs.copyFileSync(indexHtml, path.resolve(distDir, '404.html'));
+          }
+          // GitHub Pages: CNAME vezuje projekat za sopstveni domen.
+          const cname = process.env.VITE_CNAME;
+          if (cname) {
+            fs.writeFileSync(path.resolve(distDir, 'CNAME'), `${cname}\n`);
+          }
+          // Demo verzija se ne sme indeksirati ni preko robots.txt.
+          if (process.env.VITE_DEMO === 'true') {
+            fs.writeFileSync(
+              path.resolve(distDir, 'robots.txt'),
+              'User-agent: *\nDisallow: /\n',
+            );
+            const sitemap = path.resolve(distDir, 'sitemap.xml');
+            if (fs.existsSync(sitemap)) fs.rmSync(sitemap);
           }
         },
       },

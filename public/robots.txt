@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /hvala
 
-Sitemap: https://restoranagape.rs/sitemap.xml
+Sitemap: https://agaperestoran.rs/sitemap.xml
