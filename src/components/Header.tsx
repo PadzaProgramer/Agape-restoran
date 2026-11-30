@@ -56,7 +56,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F7F1E6]/95 backdrop-blur-sm border-b border-[#E5DBC9]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 md:h-[74px] flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 md:h-[74px] flex items-center justify-between gap-3 md:gap-8">
         {/* Zone 1: Official Restoran Agape Logo */}
         <a
           href={toHref("/")}
@@ -105,6 +105,23 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           >
             Zatraži ponudu
           </button>
+
+          <a
+            href={toHref('/jelovnik')}
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              onNavigate('/jelovnik');
+            }}
+            aria-current={currentPath === '/jelovnik' ? 'page' : undefined}
+            className={`md:hidden inline-flex items-center justify-center min-h-[40px] px-3.5 mr-1 text-[15px] font-semibold rounded-[4px] border whitespace-nowrap transition-colors ${
+              currentPath === '/jelovnik'
+                ? 'text-[#FDFBF7] bg-[#3D2B1F] border-[#3D2B1F]'
+                : 'text-[#3D2B1F] border-[#3D2B1F] active:bg-[#3D2B1F]/5'
+            }`}
+          >
+            Jelovnik
+          </a>
 
           <button
             type="button"
