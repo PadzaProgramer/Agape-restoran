@@ -125,9 +125,9 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
         </div>
       </section>
 
-      <div className="sticky top-16 md:top-[74px] z-30 bg-[#F7F1E6] border-b border-[#E5DBC9] shadow-[0_2px_8px_rgba(61,43,31,0.06)]">
+      <div className="sticky top-16 lg:top-[74px] z-30 bg-[#F7F1E6] border-b border-[#E5DBC9] shadow-[0_2px_8px_rgba(61,43,31,0.06)]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-3.5">
-          <div className="flex gap-2.5 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-2.5 overflow-x-auto md:overflow-visible md:flex-wrap pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {tabovi.map((t) => (
               <button
                 key={t}

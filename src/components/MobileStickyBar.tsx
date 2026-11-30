@@ -22,7 +22,7 @@ export function MobileStickyBar({ currentPath, onNavigate }: MobileStickyBarProp
 
   return (
     <div
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FDFBF7]/98 border-t border-[#E5DBC9] px-3 py-2"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FDFBF7]/98 border-t border-[#E5DBC9] px-3 py-2"
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
     >
       <div className="grid grid-cols-2 gap-2.5">

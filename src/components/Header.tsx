@@ -56,7 +56,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F7F1E6]/95 backdrop-blur-sm border-b border-[#E5DBC9]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 md:h-[74px] flex items-center justify-between gap-3 md:gap-8">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 lg:h-[74px] flex items-center justify-between gap-3 lg:gap-8">
         {/* Zone 1: Official Restoran Agape Logo */}
         <a
           href={toHref("/")}
@@ -68,11 +68,11 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           className="inline-flex items-center whitespace-nowrap shrink-0 group transition-opacity hover:opacity-85"
           aria-label="Restoran Agape — Početna"
         >
-          <AgapeLogo className="h-11 sm:h-12 md:h-[56px] w-auto shrink-0" />
+          <AgapeLogo className="h-11 sm:h-12 lg:h-[56px] w-auto shrink-0" />
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
-        <nav aria-label="Glavna navigacija" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Glavna navigacija" className="hidden lg:flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = !item.isContact && currentPath === item.path;
             return (
@@ -101,7 +101,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={handleCtaClick}
-            className="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-[15px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-[15px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             Zatraži ponudu
           </button>
@@ -114,7 +114,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               onNavigate('/jelovnik');
             }}
             aria-current={currentPath === '/jelovnik' ? 'page' : undefined}
-            className={`md:hidden inline-flex items-center justify-center min-h-[40px] px-3.5 mr-1 text-[15px] font-semibold rounded-[4px] border whitespace-nowrap transition-colors ${
+            className={`lg:hidden inline-flex items-center justify-center min-h-[40px] px-3.5 mr-1 text-[15px] font-semibold rounded-[4px] border whitespace-nowrap transition-colors ${
               currentPath === '/jelovnik'
                 ? 'text-[#FDFBF7] bg-[#3D2B1F] border-[#3D2B1F]'
                 : 'text-[#3D2B1F] border-[#3D2B1F] active:bg-[#3D2B1F]/5'
@@ -129,7 +129,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={menuOpen ? 'Zatvori meni' : 'Otvori meni'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#3D2B1F] hover:text-[#B88A3E] rounded-[4px] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#3D2B1F] hover:text-[#B88A3E] rounded-[4px] transition-colors cursor-pointer"
           >
             {menuOpen ? (
               <X className="w-6 h-6" strokeWidth={1.5} />
@@ -144,7 +144,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       {menuOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden bg-[#FDFBF7] border-b border-[#E5DBC9] px-5 pt-3 pb-6 agape-fade"
+          className="lg:hidden bg-[#FDFBF7] border-b border-[#E5DBC9] px-5 pt-3 pb-6 agape-fade"
         >
           <nav aria-label="Mobilna navigacija" className="flex flex-col divide-y divide-[#E5DBC9]/70">
             {NAV_ITEMS.map((item) => {
