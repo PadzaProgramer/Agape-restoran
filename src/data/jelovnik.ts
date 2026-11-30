@@ -40,7 +40,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 0
   },
   {
@@ -50,7 +50,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 1
   },
   {
@@ -69,7 +69,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 3
   },
   {
@@ -79,7 +79,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 4
   },
   {
@@ -89,7 +89,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 5
   },
   {
@@ -99,7 +99,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 6
   },
   {
@@ -109,7 +109,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 7
   },
   {
@@ -119,7 +119,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-1.jpg",
+    "slika": "/assets/jela/meni-foto-1.jpg",
     "slikaPolje": 8
   },
   {
@@ -129,7 +129,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 0
   },
   {
@@ -139,7 +139,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 490,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 1
   },
   {
@@ -149,7 +149,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 590,
     "posno": true,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 2
   },
   {
@@ -159,7 +159,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 590,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 3
   },
   {
@@ -169,7 +169,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 4
   },
   {
@@ -179,7 +179,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 5
   },
   {
@@ -189,7 +189,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 700,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 6
   },
   {
@@ -199,7 +199,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Prilog krompir, salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 7
   },
   {
@@ -209,7 +209,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Salata, hleb",
     "cena": 490,
     "posno": false,
-    "slika": "/assets/jela/meni-2.jpg",
+    "slika": "/assets/jela/meni-foto-2.jpg",
     "slikaPolje": 8
   },
   {
@@ -219,7 +219,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Šnicla, vešalica, kobasica, ćevapi, pileće belo sa krompirom",
     "cena": 1300,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 0
   },
   {
@@ -229,7 +229,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 1
   },
   {
@@ -239,7 +239,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 2
   },
   {
@@ -249,7 +249,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 450,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 3
   },
   {
@@ -259,7 +259,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Šunka, kačkavalj, pavlaka",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 4
   },
   {
@@ -269,7 +269,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 5
   },
   {
@@ -279,7 +279,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 6
   },
   {
@@ -289,7 +289,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 7
   },
   {
@@ -299,7 +299,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-3.jpg",
+    "slika": "/assets/jela/meni-foto-3.jpg",
     "slikaPolje": 8
   },
   {
@@ -309,7 +309,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1600,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 0
   },
   {
@@ -319,7 +319,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "150 g",
     "cena": 380,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 1
   },
   {
@@ -329,7 +329,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "200 g",
     "cena": 300,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 2
   },
   {
@@ -339,7 +339,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 600,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 3
   },
   {
@@ -349,7 +349,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 600,
     "posno": true,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 4
   },
   {
@@ -359,7 +359,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 390,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 5
   },
   {
@@ -369,7 +369,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 700,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 6
   },
   {
@@ -379,7 +379,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1350,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 7
   },
   {
@@ -389,7 +389,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1550,
     "posno": false,
-    "slika": "/assets/jela/meni-4.jpg",
+    "slika": "/assets/jela/meni-foto-4.jpg",
     "slikaPolje": 8
   },
   {
@@ -399,7 +399,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 850,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 0
   },
   {
@@ -409,7 +409,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1200,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 1
   },
   {
@@ -419,7 +419,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Slatko ljuti sos i tartar sos",
     "cena": 1550,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 2
   },
   {
@@ -429,7 +429,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 850,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 3
   },
   {
@@ -439,7 +439,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 4
   },
   {
@@ -449,7 +449,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 5
   },
   {
@@ -459,7 +459,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 6
   },
   {
@@ -469,7 +469,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 900,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 7
   },
   {
@@ -479,7 +479,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 880,
     "posno": false,
-    "slika": "/assets/jela/meni-5.jpg",
+    "slika": "/assets/jela/meni-foto-5.jpg",
     "slikaPolje": 8
   },
   {
@@ -489,7 +489,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 880,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 0
   },
   {
@@ -499,7 +499,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 980,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 1
   },
   {
@@ -509,7 +509,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 980,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 2
   },
   {
@@ -519,7 +519,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Paprika, kajmak, beli luk",
     "cena": 1050,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 3
   },
   {
@@ -529,7 +529,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 880,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 4
   },
   {
@@ -548,7 +548,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 980,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 6
   },
   {
@@ -558,7 +558,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1050,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 7
   },
   {
@@ -568,7 +568,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1100,
     "posno": false,
-    "slika": "/assets/jela/meni-6.jpg",
+    "slika": "/assets/jela/meni-foto-6.jpg",
     "slikaPolje": 8
   },
   {
@@ -578,7 +578,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 1600,
     "posno": false,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 0
   },
   {
@@ -588,7 +588,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Krompir salata",
     "cena": 1000,
     "posno": true,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 1
   },
   {
@@ -598,7 +598,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "350 g",
     "cena": 850,
     "posno": true,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 2
   },
   {
@@ -608,7 +608,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "1 kg",
     "cena": 1000,
     "posno": true,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 3
   },
   {
@@ -618,7 +618,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Paradajz, paprika, beli luk, domaći sir",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 4
   },
   {
@@ -628,7 +628,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 5
   },
   {
@@ -638,7 +638,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 6
   },
   {
@@ -648,7 +648,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 300,
     "posno": false,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 7
   },
   {
@@ -658,7 +658,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-7.jpg",
+    "slika": "/assets/jela/meni-foto-7.jpg",
     "slikaPolje": 8
   },
   {
@@ -668,7 +668,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Krastavac, beli luk, pavlaka",
     "cena": 300,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 0
   },
   {
@@ -678,7 +678,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "Krastavac, beli luk, pavlaka",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 1
   },
   {
@@ -688,7 +688,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "komad",
     "cena": 100,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 2
   },
   {
@@ -698,7 +698,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 3
   },
   {
@@ -708,7 +708,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 4
   },
   {
@@ -718,7 +718,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 5
   },
   {
@@ -728,7 +728,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 6
   },
   {
@@ -738,7 +738,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 350,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 7
   },
   {
@@ -748,7 +748,7 @@ export const JELOVNIK: Jelo[] = [
     "opis": "",
     "cena": 70,
     "posno": false,
-    "slika": "/assets/jela/meni-8.jpg",
+    "slika": "/assets/jela/meni-foto-8.jpg",
     "slikaPolje": 8
   }
 ];
