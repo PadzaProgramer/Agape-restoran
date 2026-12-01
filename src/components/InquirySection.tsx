@@ -162,7 +162,7 @@ export function InquirySection({
   return (
     <section
       id="upit"
-      className="relative overflow-hidden py-20 lg:py-[120px] border-t border-[#E5DBC9] scroll-mt-16"
+      className="relative overflow-hidden py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9] scroll-mt-16"
     >
       <ZnakPozadina polozaj="desno-dole" samoDesktop />
 

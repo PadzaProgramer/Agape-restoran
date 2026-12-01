@@ -55,7 +55,7 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
   const dostavljeno = submission?.dostavljeno ?? false;
 
   return (
-    <section className="py-20 lg:py-[120px] agape-fade">
+    <section className="py-12 sm:py-16 lg:py-[120px] agape-fade">
       <div className="max-w-[760px] mx-auto px-5 sm:px-8">
         <div className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] p-7 sm:p-12 shadow-[0_1px_3px_rgba(61,43,31,0.05)]">
           <CheckCircle2 className="w-11 h-11 text-[#4A5D45]" strokeWidth={1.4} />

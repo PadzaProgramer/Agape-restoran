@@ -84,7 +84,7 @@ export function GallerySection({
     lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
-    <section id={id} className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+    <section id={id} className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="max-w-2xl">
           <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.2] font-semibold text-[#3D2B1F]">
@@ -123,11 +123,13 @@ export function GallerySection({
         )}
 
         {/* 4:3 Photo Grid */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div
+          aria-label="Fotografije — prevucite prstom za još"
+          className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-5 px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
           {displayedItems.map((item, idx) => (
             <figure
               key={item.id}
-              className="group bg-[#FDFBF7] rounded-[8px] border border-[#E8DFD0] shadow-[0_1px_3px_rgba(61,43,31,0.05)] overflow-hidden flex flex-col"
+              className="group w-[80%] shrink-0 snap-start sm:w-auto sm:shrink bg-[#FDFBF7] rounded-[8px] border border-[#E8DFD0] shadow-[0_1px_3px_rgba(61,43,31,0.05)] overflow-hidden flex flex-col"
             >
               <button
                 type="button"
@@ -158,7 +160,7 @@ export function GallerySection({
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + 12)}
-              className="inline-flex items-center justify-center min-h-[50px] px-7 text-[16px] font-medium text-[#3D2B1F] bg-transparent border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors duration-150 cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center min-h-[50px] px-7 text-[16px] font-medium text-[#3D2B1F] bg-transparent border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors duration-150 cursor-pointer"
             >
               Prikaži još ({filteredItems.length - displayedItems.length})
             </button>

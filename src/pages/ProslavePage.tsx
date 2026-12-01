@@ -74,7 +74,7 @@ export function ProslavePage({ onNavigate, onInquirySuccess }: ProslavePageProps
       </section>
 
       {/* 2. SALA: KAPACITET I KARAKTERISTIKE */}
-      <section className="py-20 lg:py-[120px]">
+      <section className="py-12 sm:py-16 lg:py-[120px]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.2] font-semibold text-[#3D2B1F]">
@@ -134,7 +134,7 @@ export function ProslavePage({ onNavigate, onInquirySuccess }: ProslavePageProps
       </section>
 
       {/* 3. BAŠTA I TERASA */}
-      <section className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-[0_1px_3px_rgba(61,43,31,0.05)]">
             <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
@@ -161,7 +161,7 @@ export function ProslavePage({ onNavigate, onInquirySuccess }: ProslavePageProps
       </section>
 
       {/* 4. TIPOVI DOGAĐAJA */}
-      <section className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.2] font-semibold text-[#3D2B1F]">

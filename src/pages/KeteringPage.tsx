@@ -162,7 +162,7 @@ export function KeteringPage({ onNavigate, onInquirySuccess }: KeteringPageProps
       {/* 5. POSNA VARIJANTA */}
       <section
         id="posna-trpeza"
-        className="py-20 lg:py-[120px] border-t border-[#E5DBC9] scroll-mt-20"
+        className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9] scroll-mt-20"
       >
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-[0_1px_3px_rgba(61,43,31,0.05)]">
@@ -243,7 +243,7 @@ export function KeteringPage({ onNavigate, onInquirySuccess }: KeteringPageProps
       />
 
       {/* 8. ČESTA PITANJA */}
-      <section className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[900px] mx-auto px-5 sm:px-8">
           <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.2] font-semibold text-[#3D2B1F]">
             Česta pitanja o keteringu

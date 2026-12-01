@@ -105,7 +105,7 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
       </section>
 
       {/* 2. TRI KARTICE USLUGA */}
-      <section className="py-20 lg:py-[120px]">
+      <section className="py-12 sm:py-16 lg:py-[120px]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.2] font-semibold text-[#3D2B1F]">
@@ -117,11 +117,11 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-5 px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
             {SERVICE_CARDS.map((card) => (
               <article
                 key={card.href}
-                className="group bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] shadow-[0_1px_3px_rgba(61,43,31,0.05)] overflow-hidden flex flex-col"
+                className="group w-[82%] shrink-0 snap-start sm:w-auto sm:shrink md:w-auto bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] shadow-[0_1px_3px_rgba(61,43,31,0.05)] overflow-hidden flex flex-col"
               >
                 <a
                   href={card.href}
@@ -175,7 +175,7 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
       </section>
 
       {/* 3. KAKO IZGLEDA SARADNJA */}
-      <section className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="font-serif text-[30px] sm:text-[36px] leading-[1.2] font-semibold text-[#3D2B1F]">
@@ -187,11 +187,11 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
             </p>
           </div>
 
-          <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ol className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {COLLABORATION_STEPS.map((step) => (
               <li
                 key={step.number}
-                className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] p-6 shadow-[0_1px_3px_rgba(61,43,31,0.05)]"
+                className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] p-4 sm:p-6 shadow-[0_1px_3px_rgba(61,43,31,0.05)]"
               >
                 <div className="flex items-center justify-between mb-5">
                   {getStepIcon(step.icon)}
@@ -243,7 +243,7 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
       <GallerySection id="galerija" onNavigate={onNavigate} />
 
       {/* 6. POSNA TRPEZA */}
-      <section className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] overflow-hidden shadow-[0_1px_3px_rgba(61,43,31,0.05)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:h-full bg-[#EFE7D8]">
@@ -290,7 +290,7 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
       </section>
 
       {/* 7. RECENZIJE */}
-      <section className="py-20 lg:py-[120px] border-t border-[#E5DBC9]">
+      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
@@ -312,11 +312,11 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-5 px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
             {FACEBOOK_REVIEWS.map((review) => (
               <blockquote
                 key={review.id}
-                className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] p-6 sm:p-7 shadow-[0_1px_3px_rgba(61,43,31,0.05)] flex flex-col justify-between"
+                className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink md:w-auto bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] p-6 sm:p-7 shadow-[0_1px_3px_rgba(61,43,31,0.05)] flex flex-col justify-between"
               >
                 <p className="font-serif text-[18px] leading-[1.6] text-[#3D2B1F]">
                   {review.quote}
