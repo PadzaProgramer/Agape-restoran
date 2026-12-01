@@ -14,7 +14,6 @@ import {
   SERVICE_CARDS,
   type InquirySubmission,
   type RoutePath,
-  toHref,
 } from '../data/agapeData';
 import { ResilientImage } from '../components/ResilientImage';
 import { IncludedGrid } from '../components/IncludedGrid';
@@ -236,59 +235,10 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. ŠTA JE UKLJUČENO */}
-      <IncludedGrid />
-
       {/* 5. GALERIJA PO TIPU DOGAĐAJA */}
       <GallerySection id="galerija" onNavigate={onNavigate} />
 
       {/* 6. POSNA TRPEZA */}
-      <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div className="bg-[#FDFBF7] border border-[#E8DFD0] rounded-[8px] overflow-hidden shadow-[0_1px_3px_rgba(61,43,31,0.05)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:h-full bg-[#EFE7D8]">
-              <ResilientImage
-                src={IMAGES.posnaTrpeza}
-                alt="Kanapei sa dimljenim lososom i pečenim bademom na crnim pločama — posna i slavska trpeza Restorana Agape"
-                objectPosition="center 68%"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
-              <p className="text-[14px] font-medium text-[#4A5D45]">Posebna ponuda za slave i post</p>
-              <h2 className="mt-2 font-serif text-[28px] sm:text-[34px] leading-[1.2] font-semibold text-[#3D2B1F]">
-                Posna trpeza koja ne izgleda kao kompromis
-              </h2>
-              <p className="mt-4 text-[17px] text-[#6B5B4E] leading-relaxed">
-                Isti izbor, ista dekoracija, isti broj zalogaja — za goste koji poste i one koji ne
-                poste, na istom stolu. Pripremamo kompletnu posnu trpezu za slave, krštenja i
-                porodična okupljanja u Mladenovcu i okolini.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <button
-                  type="button"
-                  onClick={scrollToForm}
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors cursor-pointer"
-                >
-                  Zatraži posni meni
-                </button>
-                <a
-                  href={toHref("/ketering-mladenovac#posna-trpeza")}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/ketering-mladenovac', 'posna-trpeza');
-                  }}
-                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#3D2B1F] hover:text-[#B88A3E] underline decoration-[#B88A3E] underline-offset-4 transition-colors"
-                >
-                  <span>Detaljnije o posnoj trpezi</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 7. RECENZIJE */}
       <section className="py-12 sm:py-16 lg:py-[120px] border-t border-[#E5DBC9]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
