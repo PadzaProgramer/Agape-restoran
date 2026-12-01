@@ -13,8 +13,8 @@ export function AgapeLogo({
     <img
       src={asset("/assets/agape-logo.png")}
       alt={alt}
-      width={1004}
-      height={680}
+      width={1122}
+      height={754}
       decoding="async"
       className={`block object-contain select-none ${className}`}
     />

@@ -4,6 +4,7 @@ import { CONTACT, asset, toHref, type RoutePath } from '../data/agapeData';
 import { JELOVNIK, JELOVNIK_KATEGORIJE, formatirajCenu, type Jelo } from '../data/jelovnik';
 import { ResilientImage } from '../components/ResilientImage';
 import { JeloModal } from '../components/JeloModal';
+import { ZnakPozadina } from '../components/ZnakPozadina';
 import {
   Porudzbina,
   TrakaPorudzbine,
@@ -206,7 +207,7 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
                 onChange={(e) => setPretraga(e.target.value)}
                 placeholder="Pretražite jelo (npr. ćevapi, pasulj, palačinke)"
                 aria-label="Pretraga jelovnika"
-                className="w-full min-h-[46px] pl-10 pr-10 text-[16px] text-[#3D2B1F] bg-[#FDFBF7] border border-[#E8DFD0] rounded-[4px] placeholder:text-[#6B5B4E]/65 focus:outline-none focus:border-[#B88A3E]"
+                className="w-full min-h-[46px] pl-10 pr-10 text-[16px] text-[#3D2B1F] bg-[#FDFBF7] border border-[#E8DFD0] rounded-[4px] placeholder:text-[#6B5B4E]/65 focus:outline-none focus:border-[#B88A3E] [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
               />
               {pretraga ? (
                 <button
@@ -246,9 +247,12 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
           ) : null}
 
           {filtrirana.length === 0 ? (
-            <div className="py-16 text-center">
-              <p className="font-serif text-[22px] text-[#3D2B1F]">Nema jela za ovu pretragu</p>
-              <p className="mt-2.5 text-[16px] text-[#6B5B4E]">
+            <div className="relative overflow-hidden py-16 text-center">
+              <ZnakPozadina polozaj="sredina" velicina="w-[260px] sm:w-[320px]" />
+              <p className="relative z-10 font-serif text-[22px] text-[#3D2B1F]">
+                Nema jela za ovu pretragu
+              </p>
+              <p className="relative z-10 mt-2.5 text-[16px] text-[#6B5B4E]">
                 Probajte drugi pojam ili nas pozovite — spremamo i van jelovnika.
               </p>
               <button
@@ -258,7 +262,7 @@ export function JelovnikPage({ onNavigate }: JelovnikPageProps) {
                   setKategorija('Sve');
                   setSamoPosno(false);
                 }}
-                className="mt-5 min-h-[46px] px-5 text-[15px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors cursor-pointer"
+                className="relative z-10 mt-5 min-h-[46px] px-5 text-[15px] font-medium text-[#3D2B1F] border border-[#3D2B1F] hover:bg-[#3D2B1F] hover:text-[#FDFBF7] rounded-[4px] transition-colors cursor-pointer"
               >
                 Prikaži ceo jelovnik
               </button>

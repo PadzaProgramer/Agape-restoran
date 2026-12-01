@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { MapPin, Phone, Clock, ExternalLink, AlertCircle } from 'lucide-react';
 import { CONTACT, type InquirySubmission } from '../data/agapeData';
+import { ZnakPozadina } from './ZnakPozadina';
 
 interface InquirySectionProps {
   defaultEventType?: string;
@@ -161,9 +162,11 @@ export function InquirySection({
   return (
     <section
       id="upit"
-      className="py-20 lg:py-[120px] border-t border-[#E5DBC9] scroll-mt-16"
+      className="relative overflow-hidden py-20 lg:py-[120px] border-t border-[#E5DBC9] scroll-mt-16"
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <ZnakPozadina polozaj="desno-dole" samoDesktop />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="max-w-2xl">
           <h2 className="font-serif text-[30px] sm:text-[38px] leading-[1.18] font-semibold text-[#3D2B1F]">
             Recite nam šta planirate

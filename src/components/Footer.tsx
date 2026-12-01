@@ -1,8 +1,7 @@
 import { MapPin, Phone, Clock, ExternalLink } from 'lucide-react';
 import { AgapeLogo } from './AgapeLogo';
-import { CONTACT, type RoutePath,
-  toHref,
-} from '../data/agapeData';
+import { CONTACT, type RoutePath, toHref } from '../data/agapeData';
+import { ZnakPozadina } from './ZnakPozadina';
 
 interface FooterProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -10,8 +9,10 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-[#EFE7D8] border-t border-[#E5DBC9] text-[#3D2B1F] pb-24 md:pb-12 pt-14 md:pt-16">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <footer className="relative overflow-hidden bg-[#EFE7D8] border-t border-[#E5DBC9] text-[#3D2B1F] pb-24 md:pb-12 pt-14 md:pt-16">
+      <ZnakPozadina polozaj="desno-gore" velicina="w-[300px] lg:w-[420px]" />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#DED3BE]">
           {/* Brand & Identity */}
           <div className="md:col-span-4 space-y-4">
