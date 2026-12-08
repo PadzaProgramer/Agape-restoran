@@ -536,10 +536,10 @@ export function InquirySection({
                     <div>
                       <div className="text-[14px] text-[#6B5B4E]">Restoran i proslave u sali</div>
                       <a
-                        href={CONTACT.phoneRestaurantHref}
+                        href={CONTACT.phoneCateringHref}
                         className="text-[18px] font-semibold text-[#3D2B1F] hover:text-[#B88A3E] tabular-nums"
                       >
-                        {CONTACT.phoneRestaurant}
+                        {CONTACT.phoneCatering}
                       </a>
                     </div>
                     <div>

@@ -12,6 +12,7 @@ import {
   FACEBOOK_REVIEWS,
   IMAGES,
   SERVICE_CARDS,
+  toHref,
   type InquirySubmission,
   type RoutePath,
 } from '../data/agapeData';
@@ -84,11 +85,11 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
                 Zatraži ponudu
               </button>
               <a
-                href={CONTACT.phoneRestaurantHref}
+                href={CONTACT.phoneCateringHref}
                 className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 text-[16px] font-medium text-[#FDFBF7] bg-[#24170F]/35 hover:bg-[#FDFBF7]/15 border border-[#FDFBF7]/75 rounded-[4px] transition-colors duration-150 whitespace-nowrap tabular-nums"
               >
                 <Phone className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                <span>{CONTACT.phoneRestaurant}</span>
+                <span>{CONTACT.phoneCatering}</span>
               </a>
             </div>
 
@@ -100,6 +101,40 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
               <span>Kosmajska 21, Mladenovac</span>
             </p>
           </div>
+
+          {/* Sezonska objava: na telefonu ispod teksta, na desktopu u praznom delu fotografije */}
+          <a
+            href={toHref('/ketering-mladenovac')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/ketering-mladenovac', 'posna-trpeza');
+            }}
+            className="group mt-8 flex items-center gap-4 p-3 sm:p-4 bg-[#FDFBF7]/95 hover:bg-[#FDFBF7] border border-[#FDFBF7]/60 rounded-[8px] shadow-[0_6px_24px_rgba(20,12,7,0.35)] backdrop-blur-sm transition-colors lg:mt-0 lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[330px] lg:flex-col lg:items-stretch lg:gap-3.5 lg:p-4"
+          >
+            <div className="shrink-0 w-[76px] h-[76px] lg:w-full lg:h-[185px] rounded-[6px] overflow-hidden bg-[#EFE7D8]">
+              <ResilientImage
+                src={IMAGES.posnaTrpeza}
+                alt=""
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#4A5D45]">
+                Aktuelno
+              </p>
+              <p className="mt-1 font-serif text-[18px] lg:text-[21px] leading-snug font-semibold text-[#3D2B1F]">
+                Posna slavska trpeza
+              </p>
+              <p className="mt-1 text-[14px] text-[#6B5B4E] leading-snug">
+                Posna predjela, prebranac, posne sarme, riblja čorba i riba.
+              </p>
+              <span className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#B88A3E]">
+                Pogledaj ponudu
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.8} />
+              </span>
+            </div>
+          </a>
         </div>
       </section>
 

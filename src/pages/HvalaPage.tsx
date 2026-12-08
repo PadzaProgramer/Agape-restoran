@@ -29,7 +29,7 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
         .join('\n')
     : 'Zdravo, šaljem upit za proslavu / ketering preko sajta Restorana Agape.';
 
-  const viberHref = `viber://chat?number=%2B${CONTACT.phoneRestaurantViber}&draft=${encodeURIComponent(
+  const viberHref = `viber://chat?number=%2B${CONTACT.phoneCateringViber}&draft=${encodeURIComponent(
     tekstUpita,
   )}`;
 
@@ -69,10 +69,10 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               Primili smo vaše podatke i javljamo se u roku od 24 sata. Ako vam treba brže —
               pozovite{' '}
               <a
-                href={CONTACT.phoneRestaurantHref}
+                href={CONTACT.phoneCateringHref}
                 className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
               >
-                {CONTACT.phoneRestaurant}
+                {CONTACT.phoneCatering}
               </a>
               .
             </p>
@@ -81,10 +81,10 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               Ostao je još jedan korak. Vaš upit je pripremljen ispod — pošaljite ga dugmetom
               „Pošalji na Viber" ili nas pozovite na{' '}
               <a
-                href={CONTACT.phoneRestaurantHref}
+                href={CONTACT.phoneCateringHref}
                 className="font-semibold underline decoration-[#B88A3E] underline-offset-4 hover:text-[#B88A3E] tabular-nums"
               >
-                {CONTACT.phoneRestaurant}
+                {CONTACT.phoneCatering}
               </a>
               . Javljamo se u roku od 24 sata.
             </p>
@@ -145,7 +145,7 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               <span>{dostavljeno ? 'Pošalji i na Viber' : 'Pošalji na Viber'}</span>
             </a>
             <a
-              href={CONTACT.phoneRestaurantHref}
+              href={CONTACT.phoneCateringHref}
               className={
                 dostavljeno
                   ? 'inline-flex items-center justify-center gap-2 min-h-[50px] px-6 text-[16px] font-semibold text-white bg-[#B88A3E] hover:bg-[#9C7331] rounded-[4px] transition-colors order-1 tabular-nums'
@@ -153,7 +153,7 @@ export function HvalaPage({ submission, onNavigate }: HvalaPageProps) {
               }
             >
               <Phone className="w-4 h-4" strokeWidth={1.5} />
-              <span>Pozovi {CONTACT.phoneRestaurant}</span>
+              <span>Pozovi {CONTACT.phoneCatering}</span>
             </a>
           </div>
 
