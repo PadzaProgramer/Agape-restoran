@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { MapPin, ChevronDown, Phone } from 'lucide-react';
+import { MapPin, ChevronDown, Phone, Check } from 'lucide-react';
 import {
+  POSNA_TRPEZA,
   CATERING_FAQ,
   CATERING_PACKAGES,
   CATERING_ZONES,
@@ -169,22 +170,35 @@ export function KeteringPage({ onNavigate, onInquirySuccess }: KeteringPageProps
             <div className="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:h-full bg-[#EFE7D8]">
               <ResilientImage
                 src={IMAGES.posnaTrpeza}
-                alt="Kanapei sa dimljenim lososom i pečenim bademom za posni ketering u Mladenovcu"
-                objectPosition="center 68%"
+                alt="Posna slavska trpeza Restorana Agape: posna predjela, rolnice, prebranac i riba na drvenom poslužavniku"
+                objectPosition="center"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
               <p className="text-[14px] font-medium text-[#4A5D45]">Posni ketering</p>
               <h2 className="mt-2 font-serif text-[28px] sm:text-[34px] leading-[1.2] font-semibold text-[#3D2B1F]">
-                Posna varijanta kompletne trpeze
+                Sve za vašu posnu slavsku trpezu na jednom mestu
               </h2>
               <p className="mt-4 text-[17px] text-[#6B5B4E] leading-relaxed">
-                Za posne slave, krštenja i porodične ručkove pripremamo posnu trpezu koja po izgledu
-                i bogatstvu zalogaja stoji rame uz rame sa mrsnom — od slanih kanapea sa dimljenom
-                ribom i biljnim namazima, preko salata i grilovanog povrća, do toplih posnih jela i
-                posnog slatkog stola.
+                Dočekajte svoje goste uz bogatu, ukusnu i pažljivo pripremljenu trpezu, a pripremu
+                hrane prepustite nama. Od predjela do glavnog jela — sve što je potrebno da vaša
+                slavska trpeza bude potpuna.
               </p>
+
+              <ul className="mt-5 space-y-2">
+                {POSNA_TRPEZA.map((stavka) => (
+                  <li key={stavka} className="flex items-start gap-2.5 text-[16px] text-[#3D2B1F]">
+                    <Check className="w-[18px] h-[18px] text-[#4A5D45] mt-[3px] shrink-0" strokeWidth={2} />
+                    <span>{stavka}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-5 text-[16px] text-[#6B5B4E] leading-relaxed">
+                Porudžbinu rezervišite na vreme — u danima posta termini se brzo popune.
+              </p>
+
               <div className="mt-6">
                 <button
                   type="button"

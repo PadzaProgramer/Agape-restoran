@@ -48,7 +48,8 @@ export const IMAGES = {
   salaZid: asset('/assets/aistudio/513112028_30047979478182606_2075460523476145170_n_dd985e3c.jpg'),
   basta: asset('/assets/aistudio/749514275_18444702580184321_2981488857797131006_n_9c000351.jpg'),
   slatkiSto: asset('/assets/aistudio/770354370_18449027470184321_368104901830599935_n_77e49d72.jpg'),
-  posnaTrpeza: asset('/assets/aistudio/755332516_18445735132184321_8017173916933303460_n_b9f2d99f.jpg'),
+  // Fotografija posne slavske trpeze sa zvanicnog Instagram profila restorana.
+  posnaTrpeza: asset('/assets/posna-slavska-trpeza.jpg'),
   ekipaBw: asset('/assets/aistudio/818583866_18457491994184321_7148265844482349177_n_c1224e66.jpg'),
 } as const;
 
@@ -818,3 +819,12 @@ export function toHref(path: string): string {
   if (path.startsWith('#')) return path;
   return `${base.replace(/\/$/, '')}${path}`;
 }
+
+/** Stavke posne slavske trpeze, prema objavi restorana na Instagramu (decembar 2026). */
+export const POSNA_TRPEZA: string[] = [
+  'Raznovrsna posna predjela',
+  'Prebranac',
+  'Posne sarme',
+  'Riblja čorba',
+  'Riba',
+];
