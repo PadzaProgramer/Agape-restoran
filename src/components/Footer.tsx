@@ -158,7 +158,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     href={CONTACT.phoneRestaurantHref}
                     className="text-[#3D2B1F] font-medium hover:text-[#B88A3E] tabular-nums"
                   >
-                    Restoran: {CONTACT.phoneRestaurant}
+                    Proslave u sali: {CONTACT.phoneRestaurant}
                   </a>
                   <a
                     href={CONTACT.phoneCateringHref}

@@ -85,11 +85,11 @@ export function HomePage({ onNavigate, onInquirySuccess }: HomePageProps) {
                 Zatraži ponudu
               </button>
               <a
-                href={CONTACT.phoneCateringHref}
+                href={CONTACT.phoneRestaurantHref}
                 className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 text-[16px] font-medium text-[#FDFBF7] bg-[#24170F]/35 hover:bg-[#FDFBF7]/15 border border-[#FDFBF7]/75 rounded-[4px] transition-colors duration-150 whitespace-nowrap tabular-nums"
               >
                 <Phone className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                <span>{CONTACT.phoneCatering}</span>
+                <span>{CONTACT.phoneRestaurant}</span>
               </a>
             </div>
 

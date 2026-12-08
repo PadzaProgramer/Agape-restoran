@@ -534,12 +534,12 @@ export function InquirySection({
                   <Phone className="w-5 h-5 text-[#B88A3E] mt-0.5 shrink-0" strokeWidth={1.5} />
                   <div className="space-y-2 w-full">
                     <div>
-                      <div className="text-[14px] text-[#6B5B4E]">Restoran i proslave u sali</div>
+                      <div className="text-[14px] text-[#6B5B4E]">Proslave u sali i bašti</div>
                       <a
-                        href={CONTACT.phoneCateringHref}
+                        href={CONTACT.phoneRestaurantHref}
                         className="text-[18px] font-semibold text-[#3D2B1F] hover:text-[#B88A3E] tabular-nums"
                       >
-                        {CONTACT.phoneCatering}
+                        {CONTACT.phoneRestaurant}
                       </a>
                     </div>
                     <div>
