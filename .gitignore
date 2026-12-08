@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+export-jelovnik/
+export-jelovnik.zip

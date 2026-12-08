@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "build:pages": "VITE_BASE=/Agape-restoran/ vite build",
     "build:demo": "VITE_DEMO=true VITE_CNAME=agaperestoran.rs vite build",
-    "build:prod": "VITE_CNAME=agaperestoran.rs vite build"
+    "build:prod": "VITE_CNAME=agaperestoran.rs vite build",
+    "export:jelovnik": "node scripts/export-jelovnik.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

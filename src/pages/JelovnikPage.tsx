@@ -36,15 +36,8 @@ function JeloKartica({ jelo, onOtvori }: { jelo: Jelo; onOtvori: () => void }) {
         <div className="shrink-0 w-[72px] h-[72px] sm:w-[96px] sm:h-[96px] rounded-[6px] overflow-hidden bg-[#EFE6D6]">
           <ResilientImage
             src={asset(jelo.slika)}
-            alt={jelo.slikaPolje === undefined ? jelo.naziv : `${jelo.naziv} — ilustrativni prikaz`}
-            className={jelo.slikaPolje === undefined ? 'w-full h-full object-cover' : undefined}
-            style={jelo.slikaPolje === undefined ? undefined : {
-              width: '300%',
-              height: '300%',
-              maxWidth: 'none',
-              objectFit: 'fill',
-              transform: `translate(-${(jelo.slikaPolje % 3) * 100 / 3}%, -${Math.floor(jelo.slikaPolje / 3) * 100 / 3}%)`,
-            }}
+            alt={jelo.naziv}
+            className="w-full h-full object-cover"
           />
         </div>
       ) : null}
